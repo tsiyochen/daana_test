@@ -32,6 +32,12 @@ CULTIVATION_LIVE = True
 # 文案與 Google 表單都確認好之後再改成 True，跑 render.py --publish。
 OPENING_LIVE = False
 
+# 2026-12-08：活動（12/06）已結束，整張邀請卡下架。
+# True = 兩站都不產出這一頁、不複製 invite- 開頭的圖、不產行事曆檔。
+# 要復活：改成 False，OPENING_LIVE 視情況設定，跑 render.py。
+# 模板 site-src/opening.tpl.html 與圖片 sheand-kol/images/invite-*.jpg 都還在。
+OPENING_RETIRED = True
+
 # 開幕活動的時間。這裡是行事曆檔與頁面上 Google 日曆連結「唯一的」來源。
 # 改日期：改這三行，模板裡印出來的中文日期也要一起改 ——
 # 下面的檢查會比對兩邊，只改一邊的話 render 會直接中止。
@@ -50,6 +56,9 @@ PAGES = [
     dict(tpl="cultivation.tpl.html", route="cultivation/"),  # 蘊膚計畫
     dict(tpl="opening.tpl.html",     route="opening/"),      # 開幕邀請卡
 ]
+
+if OPENING_RETIRED:
+    PAGES = [p for p in PAGES if p["route"] != "opening/"]
 
 # ── 路徑策略 ────────────────────────────────────────────
 #  一律用相對路徑。GitHub Pages 的專案站在 /daana_test/ 底下，
@@ -157,6 +166,9 @@ def main():
         for f in IMAGES.iterdir():
             if f.suffix.lower() not in {".jpg", ".png", ".webp", ".svg", ".ico"}:
                 continue
+            # 下架的頁面，兩站都不要它的圖
+            if OPENING_RETIRED and f.name.startswith("invite-"):
+                continue
             # 未上線頁面專用的圖不要跟著進正式站
             if dst_img == DIST / "images" and (
                     (not CULTIVATION_LIVE and f.name.startswith("cult-"))
@@ -197,7 +209,8 @@ def main():
             print(f"  正式站  /{p['route']:16} {out_prod.stat().st_size/1024:6.0f} KB")
 
     # 3b. 行事曆檔。謝卡上的「加入行事曆」按鈕指向 opening/sheand-opening.ics。
-    ics_targets = [("test", ROOT)] + ([("prod", DIST)] if PUBLISH and OPENING_LIVE else [])
+    ics_targets = [] if OPENING_RETIRED else (
+        [("test", ROOT)] + ([("prod", DIST)] if PUBLISH and OPENING_LIVE else []))
     for env, base in ics_targets:
         f = base / "opening" / "sheand-opening.ics"
         f.parent.mkdir(parents=True, exist_ok=True)
