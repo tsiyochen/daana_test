@@ -20,11 +20,12 @@ IMAGES = KOL / "images"
 
 PUBLISH = "--publish" in sys.argv
 
-# 2026-12-09：醫師照在挑，測試站暫時排成兩排讓本人上下對照。
-# True  = 第一排 docs.html、第二排 docs-2.html，並且擋下 --publish。
-# 選定之後：把選中那組的圖覆蓋成 doc-*.webp，刪掉 doc-*-2.webp 與
-# site-src/docs-2.html，這裡改回 False，再跑一次 render.py。
-DOCS_COMPARE = True
+# 挑醫師照用的對照模式：測試站把醫師區排成兩排，讓本人上下比。
+# True = 第一排 site-src/docs.html、第二排 site-src/docs-2.html，
+#        同時擋下 --publish，免得對照版誤推到正式站。
+# 2026-12-09 用過一次，選了第二組，已收回一排。要再用的話得先建
+# site-src/docs-2.html（檔案已刪），圖另外存成 doc-*-2.webp。
+DOCS_COMPARE = False
 
 if PUBLISH and DOCS_COMPARE:
     sys.exit("DOCS_COMPARE 還開著（醫師區是兩排的對照版），不可以推正式站。\n"
