@@ -20,6 +20,16 @@ IMAGES = KOL / "images"
 
 PUBLISH = "--publish" in sys.argv
 
+# 2026-12-09：醫師照在挑，測試站暫時排成兩排讓本人上下對照。
+# True  = 第一排 docs.html、第二排 docs-2.html，並且擋下 --publish。
+# 選定之後：把選中那組的圖覆蓋成 doc-*.webp，刪掉 doc-*-2.webp 與
+# site-src/docs-2.html，這裡改回 False，再跑一次 render.py。
+DOCS_COMPARE = True
+
+if PUBLISH and DOCS_COMPARE:
+    sys.exit("DOCS_COMPARE 還開著（醫師區是兩排的對照版），不可以推正式站。\n"
+             "選定照片、把 DOCS_COMPARE 改成 False 之後再 --publish。")
+
 # ── 上線開關 ────────────────────────────────────────────
 # 蘊膚計畫頁是否已對外。False 時正式站會：
 #   1. 導航列不顯示「蘊膚計畫」（顯示但點不動會讓人以為網站壞了）
@@ -93,10 +103,28 @@ def heading_svg(slug):
         f = ROOT / "images" / f"heading-{slug}.svg"
     return f.read_text(encoding="utf-8").strip() if f.exists() else ""
 
-def docs_html():
-    """醫師卡片，來源是 site-src/docs.html"""
-    f = SRC / "docs.html"
+def docs_html(name="docs.html"):
+    """醫師卡片，來源是 site-src/docs.html（第二排是 docs-2.html）"""
+    f = SRC / name
     return f.read_text(encoding="utf-8").strip() if f.exists() else ""
+
+
+def docs_block():
+    """醫師區整塊。
+
+    DOCS_COMPARE 關著的時候，輸出跟以前一模一樣（一排、沒有標題）。
+    打開的時候多排一列 docs-2.html，只為了讓本人在測試站上下對照兩組照片，
+    選完就要關掉。開著的時候 --publish 會被擋下來，見下面的檢查。
+    """
+    row1 = f'<div class="docs reveal">\n      {docs_html()}\n    </div>'
+    if not DOCS_COMPARE:
+        return row1
+    def label(t):
+        return ('<p style="margin:28px 0 -24px;font-size:13px;letter-spacing:.1em;'
+                f'color:#8CAAA0">{t}</p>')
+    row2 = f'<div class="docs reveal">\n      {docs_html("docs-2.html")}\n    </div>'
+    return (label("第一組") + "\n    " + row1 + "\n    "
+            + label("第二組（檔名有 2 的）") + "\n    " + row2)
 
 
 def ics_text(env):
@@ -133,7 +161,7 @@ def render(tpl_text, env, depth=0):
     s = tpl_text
     s = s.replace("{{LOGO}}", logo_svg())
     # DOCS 要先插入，它裡面也有 {{IMG}}；順序反了會留下沒換掉的佔位符
-    s = s.replace("{{DOCS}}", docs_html())
+    s = s.replace("{{DOCS_BLOCK}}", docs_block())
     s = s.replace("{{IMG}}", up + "images/")
     s = s.replace("{{BASEURL}}", BASEURL[env])
     s = s.replace("{{EVENT_DATES}}", OPENING["start_utc"] + "/" + OPENING["end_utc"])
