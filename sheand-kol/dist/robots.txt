@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+# /experience/ 是 KOL 專用的活動頁，不對外收錄。
+# 頁面本身也有 noindex，_headers 另外補一層 X-Robots-Tag。
+Disallow: /experience/

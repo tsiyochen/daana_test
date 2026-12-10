@@ -170,9 +170,14 @@ def render(tpl_text, env, depth=0):
     # 導覽連結改寫：換算成從目前頁面出發的相對路徑
     for src, route in LINKS.items():
         s = s.replace(f'href="{src}"', f'href="{(up + route) or "./"}"')
-    # 正式站拿掉測試橫條
+    # 正式站拿掉測試橫條與 noindex
     if env == "prod":
         s = re.sub(r'<div class="testbar">.*?</div>\s*', "", s, flags=re.S)
+        # 測試站要擋搜尋引擎：github.io 是公開的，被收錄會跟正式站搶同一批
+        # 關鍵字。正式站反過來要被收錄，所以只有這裡把 noindex 拿掉。
+        # 注意另一半在 sheand-kol/dist/robots.txt——只改 meta 沒有用，
+        # robots.txt 的 Disallow 會讓 Google 連抓都不抓。
+        s = re.sub(r'<meta name="robots" content="noindex,nofollow">\n?', "", s)
         if not CULTIVATION_LIVE:
             # 整個項目移除，而不是改成 #：點不動的項目比沒有更糟
             s = re.sub(r'\s*<li><a href="cultivation/"[^>]*>[^<]*</a></li>', "", s)

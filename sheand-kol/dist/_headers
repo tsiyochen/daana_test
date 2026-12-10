@@ -1,4 +1,8 @@
 /*
-  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# 全站的 X-Robots-Tag 已解除（官網要被收錄）。
+# 只有 KOL 活動頁繼續擋，它的 HTML 裡也有 noindex。
+/experience/*
+  X-Robots-Tag: noindex, nofollow
