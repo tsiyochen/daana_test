@@ -63,7 +63,10 @@ OPENING = dict(
 # test_out   測試站輸出路徑（相對 repo 根目錄）
 # prod_out   正式站輸出路徑（相對 dist/）
 PAGES = [
-    dict(tpl="home.tpl.html",        route=""),              # 首頁
+    # srcs：決定這一頁內容的檔案，sitemap 的 lastmod 取它們最後一次 commit
+    # 的日期。沒有 srcs 就當成只有 tpl 自己。
+    dict(tpl="home.tpl.html",        route="",              # 首頁
+         srcs=["home.tpl.html", "docs.html"]),
     dict(tpl="cultivation.tpl.html", route="cultivation/"),  # 蘊膚計畫
     dict(tpl="opening.tpl.html",     route="opening/"),      # 開幕邀請卡
 ]
@@ -157,6 +160,48 @@ def ics_text(env):
     return "\r\n".join(lines) + "\r\n"
 
 
+def last_commit_date(rel_paths):
+    """這些檔案最後一次被 commit 的日期（YYYY-MM-DD）。
+
+    sitemap 的 lastmod 不能用建置時間：每次 --publish 都會變，等於跟
+    Google 說「這頁又改了」，久了它就不信了。用 git 的 commit 日期才是
+    內容真正動過的時間。拿不到 git（例如打包成壓縮檔）就回 None，
+    lastmod 整個不輸出——這個欄位本來就是選用的。
+    """
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--"] + list(rel_paths),
+            cwd=ROOT, capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    d = out.stdout.strip()
+    return d if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else None
+
+
+def sitemap_xml():
+    """正式站的 sitemap。只列真的對外、而且允許收錄的頁。
+
+    /experience/ 不列：robots.txt 擋著它，列進來會在 Search Console
+    變成「已提交但被 robots.txt 封鎖」的警告。
+    changefreq 與 priority 也不寫——Google 早就宣告不看這兩個欄位。
+    """
+    rows = []
+    for p in PAGES:
+        if p["route"] == "cultivation/" and not CULTIVATION_LIVE:
+            continue
+        if p["route"] == "opening/" and not OPENING_LIVE:
+            continue
+        srcs = [f"site-src/{f}" for f in p.get("srcs", [p["tpl"]])]
+        d = last_commit_date(srcs)
+        rows.append("  <url>\n"
+                    f"    <loc>{BASEURL['prod']}{p['route']}</loc>\n"
+                    + (f"    <lastmod>{d}</lastmod>\n" if d else "")
+                    + "  </url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(rows) + "\n</urlset>\n")
+
+
 def render(tpl_text, env, depth=0):
     up = "../" * depth
     s = tpl_text
@@ -215,6 +260,11 @@ def main():
     if PUBLISH:
         shutil.copy2(IMAGES / "favicon.ico", DIST / "favicon.ico")
         print("── 複製 favicon.ico 到 dist/ 根目錄（瀏覽器的隱含請求）──")
+
+        # sitemap 只有正式站需要。測試站是 noindex，給了也沒有用。
+        (DIST / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8")
+        n = sitemap_xml().count("<url>")
+        print(f"── 產生 dist/sitemap.xml（{n} 頁）──")
 
     # 3. 渲染各頁面
     print("\n── 渲染頁面 ──")
