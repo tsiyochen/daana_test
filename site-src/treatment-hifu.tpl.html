@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>海芙音波媚必提 Ultraformer MPT｜蒔恩美學診所 SHE AND</title>
+<link rel="icon" href="{{IMG}}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{IMG}}favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="{{IMG}}apple-touch-icon.png">
+<meta name="theme-color" content="#8CAAA0">
+<!-- LINE／社群分享預覽。og:image 必須是絕對網址，LINE 不吃相對路徑。
+     標題與說明都取自這一頁自己的文字，沒有另外寫。 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="蒔恩美學診所 SHE AND">
+<meta property="og:title" content="海芙音波媚必提 Ultraformer MPT｜蒔恩美學診所 SHE AND">
+<meta property="og:description" content="媚必提音波拉皮 Ultraformer MPT 是海芙音波系列中最新推出的旗艦級儀器，透過革命性的「微脈衝技術」，能在更短的時間內達到更佳的緊緻提拉效果。">
+<meta property="og:image" content="{{BASEURL}}images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{{BASEURL}}treatments/hifu/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400&family=Noto+Sans+TC:wght@300..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9E9E9; --white:#FFFFFF;   /* --bg 是設計稿的頁面底色 */
+  --sage:#8CAAA0; --sage-deep:#5B7A70; --sage-mist:#C7D4D0;
+  --clay:#E39782; --clay-soft:#F3D9D0;
+  --ink:#33322F; --ink-soft:#6B6862; --line:rgba(51,50,47,.16);
+  /* 設計稿的中文一律 Noto Sans TC，沒有襯線 */
+  --sans:"Noto Sans TC",sans-serif;
+   --util:"Noto Sans","Noto Sans TC",sans-serif;
+  /* 數字用系統字型：Apple 裝置會拿到 SF Pro，其他平台退回系統預設 */
+  --num:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+  /* 設計稿頁寬 1440、左右留白 80（內容 1280）；手機版留白 40 */
+  --gut:clamp(24px,3.854vw + 24.51px,80px); --max:1440px;
+  /* 整體字級與固定模組的縮放係數。1 = 完全照設計稿，0.9 = 等比縮小一成。
+     區塊留白與內容寬度不乘這個係數（那兩項已單獨對齊設計稿）。 */
+  --k:.9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.9;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.en-title{color:var(--sage);line-height:0}
+.en-title svg{height:calc(clamp(62px,7.844vw + 30.28px,143px) * var(--k));width:auto;display:block}
+/* svg 是 display:block，text-align 推不動它，靠 margin 對齊 */
+.en-title.right svg,.team .en-title svg{margin-left:auto}
+.concept .top .en-title svg{margin-inline:auto}
+.lede{color:var(--ink-soft);font-size:15px;max-width:34em}
+/* 區塊留白逐區設定，數值取自設計稿每個 section 的實際內容上下緣。
+   原本全站統一 150/150，相鄰兩區固定 300px；設計稿是 46～210px 且每段不同。 */
+section{padding:0}
+
+/* test bar + nav */
+.testbar{position:sticky;top:0;z-index:21;height:28px;line-height:16px;background:var(--ink);color:#fff;text-align:center;font-size:12px;letter-spacing:.3em;padding:6px 0}
+/* 固定在上方：捲動時跟著走。測試站多一條 28px 的測試橫條，用 :has 讓 nav 讓位，
+   正式站沒有橫條就貼齊 0，不會留一條縫。手機版 header 是兩列、佔掉太多畫面，改回不固定。
+   錨點（#about、#contact）用 scroll-padding-top 補償浮動 header 的高度。 */
+.nav{position:sticky;top:0;z-index:20;background:rgba(233,233,233,.94);backdrop-filter:blur(8px)}
+body:has(.testbar) .nav{top:28px}
+html{scroll-padding-top:76px}
+html:has(.testbar){scroll-padding-top:104px}
+@media (max-width:620px){
+  .nav{position:static;backdrop-filter:none;background:var(--bg)}
+  html{scroll-padding-top:0}
+  html:has(.testbar){scroll-padding-top:28px}
+}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;color:var(--ink)}
+.logo-svg{height:38px;width:auto;display:block}
+.nav ul{display:flex;gap:44px;list-style:none;white-space:nowrap;
+  font-size:calc(clamp(14px,0.385vw + 12.45px,18px) * var(--k));line-height:1.22;letter-spacing:.2em}
+.nav ul a.on{color:var(--sage-deep);border-bottom:1px solid var(--sage)}
+.btn{display:inline-block;background:var(--clay);color:#fff;border-radius:99px;
+  padding:10px 26px;font-weight:500;font-size:calc(clamp(10px,0.578vw + 7.68px,16px) * var(--k));letter-spacing:.15em;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.ghost{background:#F6EFEB;color:var(--clay)}
+.contact .btn{font-family:var(--num);font-weight:400;font-size:calc(20px * var(--k));letter-spacing:.1em;padding:16px 36px}
+/* 中間尺寸：維持單列，縮小間距與字級，「線上預約」保留 */
+@media (max-width:860px){
+  .nav ul{gap:20px}
+  .logo-svg{height:30px}
+  .nav .btn{padding:8px 18px}
+}
+/* 手機：依設計稿 Frame 309（633:1291）改為兩列 —— 上列 logo 與預約鈕，
+   下列四個導覽項目平均分配。設計稿是 402 寬、每項 85 / 間距 10，
+   375 寬的機型放不下，改為四等分加 6px 間距，字級維持 14px 不再縮。 */
+@media (max-width:620px){
+  .nav .wrap{display:grid;grid-template-columns:1fr auto;
+    align-items:center;height:auto;padding-top:14px;padding-bottom:10px;row-gap:5px}
+  .logo{grid-column:1;grid-row:1}
+  .logo-svg{height:34px}
+  .nav .btn{grid-column:2;grid-row:1;padding:8px 20px}
+  .nav ul{grid-column:1 / -1;grid-row:2;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+  .nav ul a{display:block;padding:6px 0}
+  .nav ul a.on{display:inline-block}
+}
+
+/* ══ 療程頁 ══ 版面全部取自設計稿 1212:1343（1440×12619）
+   Main 是 228（左側索引）+ 174（間距）+ 1038（內容）＝ 1440 */
+
+/* Hero：1440×850，滿版影像，標題壓在左下 */
+.thero{padding:0;position:relative;background:var(--bg)}
+.thero img{width:100%;aspect-ratio:1440/850;object-fit:cover;display:block}
+.thero .copy{position:absolute;left:clamp(24px,5vw,72px);bottom:clamp(24px,4.3vw,62px);z-index:1}
+.thero .en-title{color:#F3ECE6;margin-bottom:calc(8px * var(--k))}
+.thero .en-title svg{height:clamp(54px,8.09vw + 21.5px,147px)}   /* 設計稿 99px，行高 147 */
+.thero h1{color:#FFF;font-weight:300;letter-spacing:.05em;
+  font-size:calc(clamp(20px,1.638vw + 13.4px,37px) * var(--k));line-height:1.22}
+
+/* Main */
+.tmain{max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:228fr 1038fr;gap:174px;
+  padding:clamp(56px,7.2vw + 27.9px,129px) 0 clamp(40px,3.854vw + 24.5px,80px)}
+/* 左側索引：設計稿 pad 59/0/60/80，所以文字起點就是頁面左留白 */
+.tindex{padding-left:var(--gut);padding-top:59px;position:sticky;top:110px;align-self:start}
+.tindex ol{list-style:none;display:flex;flex-direction:column;gap:20px}
+.tindex a{display:block;color:#898989;text-decoration:none;white-space:nowrap;
+  font-size:calc(18px * var(--k));line-height:1.22;letter-spacing:.2em;transition:color .25s}
+.tindex a:hover{color:var(--ink)}
+.tindex a[aria-current="true"]{color:var(--sage-deep)}
+/* 內容欄 1038 寬，但各段落實際用 960（右留 78）；只有 Concerns 吃滿到畫面右緣 */
+.tcontent{display:flex;flex-direction:column;gap:146px;min-width:0}
+.tsec{max-width:960px;padding-right:78px;scroll-margin-top:130px}   /* 錨點跳轉時讓開固定導覽 */
+/* 段落標題：英文大標 ＋ 中文標題（中文比英文再內縮 40） */
+.tsec .en-title{margin-bottom:8px}
+.tsec h2{font-weight:300;letter-spacing:.05em;padding-left:40px;color:#4D4D4D;
+  font-size:calc(clamp(28px,1.927vw + 20.3px,48px) * var(--k));line-height:1.21}
+.tsec .body{padding-left:40px;margin-top:66px;max-width:640px;color:#000;
+  font-size:calc(18px * var(--k));line-height:1.94;letter-spacing:.01em}
+.tsec .note{padding-left:40px;color:#000;
+  font-size:calc(18px * var(--k));line-height:1.39;letter-spacing:.05em}
+
+/* Concerns：滿版影像吃到畫面右緣，白字與五個部位標籤浮在上面 */
+.tconcerns{position:relative;max-width:none;padding:0;min-height:941px;overflow:hidden}
+.tconcerns>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tconcerns .en-title,.tconcerns h2{position:relative;z-index:1;color:#FFF}
+.tconcerns .en-title{padding-left:74px;padding-top:0}
+.tconcerns h2{color:#FFF}
+.tags{position:relative;z-index:1;margin-top:13px;height:614px}
+.tags span{position:absolute;display:grid;place-items:center;white-space:nowrap;
+  min-width:187px;height:69px;padding:0 42px;border-radius:99px;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#F3ECE6;
+  font-size:calc(26px * var(--k));line-height:1.46;letter-spacing:.18em}
+/* 位置改用百分比（相對設計稿的 1038 寬、614 高），欄寬變窄時不會被推出去 */
+/* 五個標籤的位置照設計稿散佈（相對 Concerns 區塊左上角） */
+.tags span:nth-child(1){left:12.1%;top:0}      /* 眼周細紋 */
+.tags span:nth-child(2){left:6.3%;top:26.9%}   /* 法令紋   */
+.tags span:nth-child(3){left:41.6%;top:28.5%}  /* 雙下巴   */
+.tags span:nth-child(4){left:32.7%;top:63.5%}  /* 頸部鬆弛 */
+.tags span:nth-child(5){left:64.7%;top:57.8%}  /* 雕塑線條 */
+
+/* 表格：設計稿 867 寬、首列 #BCCFC9、隔列 #E9E9E9、外框 #8CAAA0 */
+.ttable{width:100%;max-width:867px;border-collapse:collapse;margin-top:37px;
+  border:1px solid var(--sage);background:#FFF;
+  font-size:calc(18px * var(--k));line-height:1.22;letter-spacing:.05em;color:#000}
+.ttable th,.ttable td{padding:calc(21px * var(--k)) calc(20px * var(--k));text-align:left;
+  font-weight:300;vertical-align:middle}
+.ttable thead th{background:#BCCFC9;font-weight:400}
+.ttable tbody tr:nth-child(even){background:#E9E9E9}
+.ttable td:first-child,.ttable th:first-child{width:21%}
+.tsec .after{margin-top:23px;padding-left:0;font-size:calc(18px * var(--k));
+  line-height:1.39;letter-spacing:.05em;color:#000}
+.tsub{margin-top:84px}
+.tsub h3{font-weight:350;color:#4D4D4D;letter-spacing:.05em;
+  font-size:calc(32px * var(--k));line-height:1.19}
+.tsub p{margin-top:34px;color:#000;font-size:calc(18px * var(--k));line-height:1.39;letter-spacing:.05em}
+
+/* 療程規劃與照護 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:66px}
+.step .no{font-family:var(--num);font-weight:200;color:#4D4D4D;
+  font-size:calc(30px * var(--k));line-height:1.2}
+.step h4{margin-top:8px;font-weight:300;color:#4D4D4D;letter-spacing:.02em;
+  font-size:calc(36px * var(--k));line-height:1.19}
+.care{display:grid;grid-template-columns:1fr 1fr;gap:80px 60px;margin-top:80px}
+.care h5{font-weight:500;color:#4D4D4D;letter-spacing:.05em;
+  font-size:calc(24px * var(--k));line-height:1.21}
+.care p{margin-top:21px;font-weight:400;color:#4D4D4D;letter-spacing:.05em;
+  font-size:calc(24px * var(--k));line-height:1.21}
+.care .todo{color:#B8624B;background:var(--clay-soft);padding:6px 12px;
+  border-radius:4px;display:inline-block;font-size:calc(16px * var(--k))}
+
+/* 療程前後對比 */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:30px}
+.ba figure{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ba img{width:100%;aspect-ratio:454/434;object-fit:cover}
+.ba figcaption{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  margin-top:14px;font-size:calc(26px * var(--k));line-height:1.19;letter-spacing:.05em;color:#4D4D4D}
+
+@media (max-width:1100px){
+  .tmain{grid-template-columns:1fr;gap:0;padding-left:var(--gut);padding-right:var(--gut)}
+  .tindex{position:static;padding:0 0 40px;border-bottom:1px solid var(--line);margin-bottom:48px}
+  .tindex ol{flex-direction:row;flex-wrap:wrap;gap:12px 24px}
+  .tcontent{gap:80px}
+  .tsec{padding-right:0;max-width:none}
+  .tsec h2,.tsec .body,.tsec .note{padding-left:0}
+  .tconcerns{margin-right:calc(-1 * var(--gut));margin-left:calc(-1 * var(--gut));
+    min-height:0;padding:40px var(--gut) 48px}
+  .tconcerns>img{position:absolute}
+  .tconcerns .en-title{padding-left:0}
+  .tags{height:auto;display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+  .tags span{position:static;min-width:0;height:auto;padding:10px 20px}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .care{grid-template-columns:1fr;gap:40px}
+  .ba{grid-template-columns:1fr;gap:32px}
+  .ttable{font-size:calc(14px * var(--k))}
+  .ttable th,.ttable td{padding:12px 10px}
+}
+
+/* faq */
+.faq{background:var(--bg);padding:0 0 clamp(40px,3.854vw + 24.51px,80px);overflow:hidden}   /* 設計稿 桌機 0/0；照片出血靠這裡裁掉 */
+/* 設計稿：左欄 736（x80..816）、照片 500（x952..1452）——照片向右出血超出畫面 12，
+   兩者間距 136。原本做成 1:1 等分是錯的。 */
+.faq .grid{display:grid;grid-template-columns:736fr 408fr;gap:clamp(40px,9.45vw,136px);align-items:center}
+.faq .list{margin-top:clamp(55px,4.817vw + 35.64px,105px)}
+details{border-bottom:1px solid #898989}
+details:first-child{border-top:1px solid #898989}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;
+  gap:20px;padding:30px 0;font-size:calc(clamp(18px,0.578vw + 15.68px,24px) * var(--k));line-height:1.21}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--util);color:var(--ink-soft);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px) * var(--k));line-height:1.67;letter-spacing:.01em;color:var(--ink-soft)}
+/* 照片自己向右溢出 var(--gut)+12，區塊 overflow:hidden 在畫面右緣裁掉，
+   等於設計稿的 x952..1452（超出 1440 畫面 12）。不能用容器的負 margin —— 
+   .grid 同時也是 .wrap，動它會把整個置中容器推偏。 */
+.faq img{width:calc(100% + var(--gut) + 12px);max-width:none;aspect-ratio:500/667;object-fit:cover;filter:grayscale(1) contrast(.95)}
+/* 手機版依設計稿 633:1443：FAQ 沒有照片，區塊留白 30/80（桌機是 0/0）*/
+@media (max-width:700px){
+  .faq{padding:30px 0 80px}
+  .faq img{display:none}
+  .concept{padding-bottom:59px}
+}
+@media (max-width:860px){.faq .grid{grid-template-columns:1fr;gap:40px;margin-right:0}}
+
+/* contact —— 版面依設計稿 633:1124（桌機）與 633:1451（手機）
+   內容左緣 190、標題 80，所以內容區比標題多內縮 110，與分類區相同 */
+.contact{background:var(--sage-mist);
+  padding:clamp(30px,1.541vw + 23.80px,46px) 0 clamp(40px,2.601vw + 29.54px,67px)}
+.contact .en-title{color:#fff}
+.cbody{padding-left:clamp(10px,9.634vw - 28.73px,110px);margin-top:clamp(44px,3.468vw + 30.06px,80px);color:#4D4D4D}
+.contact .intro{margin:0;max-width:32em;font-weight:350;
+  font-size:calc(clamp(16px,0.385vw + 14.45px,20px) * var(--k));line-height:2;letter-spacing:.01em}
+/* 兩顆都是實心陶土橘，設計稿沒有淺底版本。單顆 213x64、間距 60 */
+.contact .btns{display:flex;gap:clamp(16px,4.2vw,60px);flex-wrap:wrap;margin-top:clamp(56px,4.6vw,67px)}
+.contact .btn{display:inline-flex;align-items:center;justify-content:center;
+  min-width:calc(213px * var(--k));height:calc(64px * var(--k));padding:0 calc(32px * var(--k));background:var(--clay);color:#fff;
+  font-family:var(--num);font-weight:400;font-size:calc(20px * var(--k));letter-spacing:.1em}
+/* logo ｜直線｜ 地址電話時間 */
+.finfo{display:flex;align-items:center;gap:clamp(20px,3.75vw,54px);margin-top:clamp(56px,7.5vw,108px)}
+.foot-logo{flex:none;color:var(--sage-deep)}   /* footer logo 用綠色 */
+.foot-logo .logo-svg{height:calc(clamp(49px,2.120vw + 40.48px,71px) * var(--k))}
+.vline{flex:none;width:1px;height:calc(92px * var(--k));background:var(--sage)}
+.info{font-weight:350;font-size:calc(clamp(16px,0.385vw + 14.45px,20px) * var(--k));line-height:2;letter-spacing:.01em}
+.map{display:inline-flex;align-items:center;gap:3px;margin-left:20px;color:var(--clay);
+  font-family:var(--num);font-weight:400;font-size:calc(16px * var(--k));line-height:25px;vertical-align:middle}
+.map svg{width:11px;height:14px;flex:none}
+.ig{position:relative}
+.ig svg{width:19px;height:19px}
+@media (max-width:700px){.ig svg{width:21px;height:21px}}
+/* 只有圖示、沒有字，點擊範圍只剩 13px。用偽元素把感應區撐到 40px，不影響排版 */
+.ig::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%)}
+.legal{margin-top:clamp(64px,10.2vw,147px);max-width:1070px;
+  font-size:calc(clamp(14px,0.193vw + 13.23px,16px) * var(--k));line-height:1.56;letter-spacing:.05em}
+/* 手機版：按鈕改直向堆疊、logo 移到資訊上方、不畫分隔線 */
+@media (max-width:700px){
+  .contact .btns{flex-direction:column;gap:30px}
+  .contact .btn{width:100%;max-width:213px}
+  .finfo{flex-direction:column;align-items:flex-start;gap:23px}
+  .vline{display:none}
+}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="testbar">這是測試站</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">{{LOGO}}</a>
+    <ul>
+      <li><a href="index.html">關於蒔恩</a></li>
+      <li><a href="treatments.html">蘊膚計畫</a></li>
+      <!-- 以下兩項尚無對應內容，先隱藏。
+           「療程項目」要啟用就指向首頁的療程區塊（已加 id="treatments"）。 -->
+      <!-- <li><a href="#treatments">療程項目</a></li> -->
+      <!-- <li><a href="#">美學視野</a></li> -->
+    </ul>
+    <a class="btn" href="https://neocore.hk/wa/da.0.2004262745.CHI.0.53" target="_blank" rel="noopener">線上預約</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="thero">
+  <img src="{{IMG}}hifu-hero.webp" alt="海芙音波媚必提 Ultraformer MPT">
+  <div class="copy">
+    <div class="en-title">{{H:t-hifu}}</div>
+    <h1>海芙音波媚必提</h1>
+  </div>
+</section>
+
+<div class="tmain">
+  <!-- 左側索引：捲動時標示目前段落 -->
+  <nav class="tindex" aria-label="本頁內容">
+    <ol>
+        <li><a href="#overview">療程介紹</a></li>
+        <li><a href="#concerns">適用需求與部位</a></li>
+        <li><a href="#spec">規格與技術</a></li>
+        <li><a href="#care">療程規劃與照護</a></li>
+        <li><a href="#beforeafter">療程前後對比</a></li>
+        <li><a href="#faq">常見問題</a></li>
+    </ol>
+  </nav>
+
+  <div class="tcontent">
+
+    <section class="tsec reveal" id="overview">
+      <div class="en-title">{{H:overview}}</div>
+      <h2>療程介紹</h2>
+      <div class="body">
+        <p>媚必提音波拉皮 Ultraformer MPT 是海芙音波系列中最新推出的旗艦級儀器，透過革命性的「微脈衝技術」(Micro-Pulsed Technology)，能在更短的時間內達到更佳的緊緻提拉效果，可說是目前市場上最先進的音波拉提儀器之一。</p>
+        <p>不同於傳統海芙音波的標準模式，媚必提獨家的 MP 微脈衝模式能將每條熱能線再細分為 417 個精準熱凝結點，並以連續高速輸出的方式，大幅提高治療效率。加上 10 種探頭共 20 款組合模式，能夠全方位深入治療不同深度和部位，讓拉提效果無遺漏死角。</p>
+        <p>這個嶄新的治療概念，就宛如在肌膚下埋設穩固的「鋼索」，使熱能線能將 65-75°C 的高溫準確送達目標。不僅能立即收縮肌膚，更能長期刺激膠原蛋白重生，為你打造緊實的年輕輪廓。</p>
+      </div>
+    </section>
+
+    <section class="tsec tconcerns reveal" id="concerns">
+      <img src="{{IMG}}hifu-concerns.webp" alt="">
+      <div class="en-title">{{H:concerns}}</div>
+      <h2>適用需求與部位</h2>
+      <div class="tags">
+        <span>眼周細紋</span><span>法令紋</span><span>雙下巴</span><span>頸部鬆弛</span><span>雕塑線條</span>
+      </div>
+    </section>
+
+    <section class="tsec reveal" id="spec">
+      <div class="en-title">{{H:spec}}</div>
+      <h2>規格與技術</h2>
+      <table class="ttable">
+        <thead><tr><th>比較項目</th><th>海芙音波媚必提第四代</th><th>海芙音波第三代</th></tr></thead>
+        <tbody>
+          <tr><td>治療原理</td><td>MPT 技術使熱能更密集，分層疊加產生容積式加熱效果</td><td>透過聚焦 TCP 熱凝固點產生熱能</td></tr>
+          <tr><td>治療模式</td><td>標準模式、連續聚焦模式（MP 模式）</td><td>標準模式</td></tr>
+          <tr><td>探頭數量</td><td>10 種（7 種標準 + 3 種圓周探頭）</td><td>7 種標準探頭</td></tr>
+          <tr><td>擊發方式</td><td>雙向擊發，治療速度提升 2.5 倍</td><td>單向擊發</td></tr>
+          <tr><td>痛感程度</td><td>近乎無痛</td><td>輕微刺痛</td></tr>
+          <tr><td>維持時間</td><td>約 12-18 個月</td><td>約 12 個月</td></tr>
+          <tr><td>HIFU 導入功能</td><td>有</td><td>無</td></tr>
+        </tbody>
+      </table>
+      <p class="after">第四代的最大亮點在於 360 度零死角完全覆蓋治療，相比第三代的直線點陣模式，能夠更全面地處理治療區域。特別是新增的 3 種圓周探頭，能夠精準貼合肌膚弧度，達到更精細的治療效果。</p>
+
+      <div class="tsub">
+        <h3>「海芙音波 媚必提第四代」 探頭功能</h3>
+        <p>傳統音波探頭大多只能單點發熱，無法靈活應對不同部位的膚況與輪廓曲線，而媚必提第四代則搭載了 10 款探頭、20 種模式，無論是臉部輪廓、眼周細紋，或是大腿與腹部的肌膚鬆弛，都能量身打造最合適的拉提策略。</p>
+        <p>例如，有些顧客希望改善「雙下巴」，同時又不想錯過「眼周細紋撫平」的效果，在過去可能需要分別施作兩種療程。但第四代媚必提可透過 1.5mm 與 4.5mm 探頭的組合，一次完成表層緊緻與深層拉提，療程時間縮短，效果更全面。</p>
+      </div>
+      <table class="ttable">
+        <thead><tr><th>埋頭深度</th><th>功能說明</th><th>功能簡述</th></tr></thead>
+        <tbody>
+          <tr><td>1.5 mm</td><td>眼周、嘴角、頸紋</td><td>改善細紋、促進表層膠原蛋白新生</td></tr>
+          <tr><td>2.0 mm</td><td>前額、法令紋</td><td>表皮下層緊實</td></tr>
+          <tr><td>3.0 mm</td><td>臉頰、下巴</td><td>中層膠原蛋白增生、提升輪廓線清晰度</td></tr>
+          <tr><td>4.5 mm</td><td>下顎線、雙下巴、頸部</td><td>深層筋膜層拉提</td></tr>
+          <tr><td>6.0 mm</td><td>手臂、腰部</td><td>軟組織緊實</td></tr>
+          <tr><td>9.0 mm</td><td>腹部、大腿</td><td>深層緊膚、改善橘皮紋</td></tr>
+          <tr><td>13.0 mm</td><td>大腿後側、臀部</td><td>雕塑體態、減少脂肪堆積</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 設計稿這一段整段是佔位（大標大標／內文內文）。
+         內容改用舊站 daesthetic.com.tw/ultraformer/ 的「探頭組合比較」段落，是診所自己的文案。 -->
+    <section class="tsec reveal" id="spec2">
+      <div class="en-title">{{H:spec}}</div>
+      <h2>規格與技術</h2>
+      <div class="tsub" style="margin-top:37px">
+        <h3>海芙音波媚必提第四代探頭組合比較</h3>
+        <p>第四代海芙音波媚必提除了微脈衝技術之外，媚必提的探頭規格也是過去海芙音波系列所沒有的多元組合。首先，媚必提一次就集結了 7 層深度的標準探頭 (1.5mm-9.0mm)，不像其他電音波設備需要頻繁更換探頭纜線。</p>
+        <p>而最令人矚目的莫過於新增的 3 種圓周筆狀探頭 Ultrabooster Handpiece (1.5/3.0/4.5mm)，能夠補足標準棒狀探頭無法到達的區域與死角。特別是 1.5mm 的淺層探頭，能對真皮層做立體式容積加熱，對細紋、皺紋、膚色等問題都有一針見血的改善效果。</p>
+      </div>
+      <table class="ttable">
+        <thead><tr><th>探頭種類</th><th>標準探頭 Ultra F Handpiece</th><th>圓周探頭 Ultrabooster Handpiece</th></tr></thead>
+        <tbody>
+          <tr><td>治療深度</td><td>1.5mm、2.0mm、3.0mm、4.5mm、6.0mm、9.0mm、10.5mm、13.0mm</td><td>1.5mm、2.0mm、3.0mm、4.5mm</td></tr>
+          <tr><td>應用特色</td><td>全面性治療各層膚質</td><td>精準補足死角與細部位</td></tr>
+        </tbody>
+      </table>
+      <p class="after">此外，除了加熱肌膚組織外，媚必提還開創了「DSB 導入精華」的功能，可以搭配圓周探頭將營養液滲透至真皮層，達到保濕美白的雙重照護。</p>
+    </section>
+
+    <section class="tsec reveal" id="care">
+      <div class="en-title">{{H:care}}</div>
+      <h2>療程規劃與照護</h2>
+      <div class="steps">
+        <div class="step"><div class="no">01</div><h4>醫師評估</h4></div>
+        <div class="step"><div class="no">02</div><h4>療程規劃</h4></div>
+        <div class="step"><div class="no">03</div><h4>施作與照護</h4></div>
+      </div>
+      <div class="care">
+        <div><h5>術前評估與告知事項</h5><p class="todo">待補　請醫師提供</p></div>
+        <div><h5>常見反應與恢復</h5><p class="todo">待補　請醫師提供</p></div>
+        <div><h5>施作前準備</h5><p class="todo">待補　請醫師提供</p></div>
+        <div><h5>日常照護與注意事項</h5><p class="todo">待補　請醫師提供</p></div>
+        <div><h5>不適合施作的情況</h5><p class="todo">待補　請醫師提供</p></div>
+        <div><h5>需要聯繫診所的狀況</h5><p class="todo">待補　請醫師提供</p></div>
+      </div>
+    </section>
+
+    <section class="tsec reveal" id="beforeafter">
+      <div class="en-title">{{H:beforeafter}}</div>
+      <h2>療程前後對比</h2>
+      <div class="ba">
+        <figure>
+          <img src="{{IMG}}hifu-before-1.webp" alt="療程前">
+          <img src="{{IMG}}hifu-after-1.webp" alt="療程後">
+          <figcaption><span>Before</span><span>After</span></figcaption>
+        </figure>
+        <figure>
+          <img src="{{IMG}}hifu-before-2.webp" alt="療程前">
+          <img src="{{IMG}}hifu-after-2.webp" alt="療程後">
+          <figcaption><span>Before</span><span>After</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="en-title">{{H:faq}}</div>
+      <div class="list">
+        <details><summary>海芙音波媚必提會痛嗎？</summary><p>海芙音波媚必提第四代擁有獨家微脈衝技術，治療過程溫和且近乎無痛。相比傳統音波療程，明顯改善了治療過程中可能產生的痠痛感和術後腫脹。大多數受試者反饋施打過程快速又舒適，整體治療時間縮短至 30 分鐘以內。</p></details>
+        <details><summary>海芙音波媚必提效果可以維持多久？</summary><p>根據臨床數據顯示，海芙音波媚必提的效果平均可維持 12-18 個月。治療後當下就能立即感受到臉部變緊實、輪廓線拉提的效果，最佳效果在術後 3 個月呈現。期間因為膠原蛋白持續增生重組，可以觀察到毛孔逐漸縮小、膚質變好、輪廓線條立體等改善。</p></details>
+        <details><summary>海芙音波媚必提適合哪些部位？</summary><p>海芙音波媚必提是台灣唯一獲得衛福部核准「適用全身肌膚」緊實的音波拉提儀器。臉部方面可應用於眼周、前額、雙頰、雙下巴、頸部；身體方面則適用於手臂、腹部、腰部、前胸、大腿、臀部等部位。</p></details>
+        <details><summary>海芙音波媚必提需要修復期嗎？</summary><p>海芙音波媚必提屬於非侵入式療程，不會造成開放性傷口，無需術後修復期。治療完可立即上妝，不影響日常生活。少部分人可能出現術後治療部位輕微泛紅，屬正常現象，通常數小時內會自然消退。</p></details>
+      </div>
+    </div>
+    <img class="reveal" src="{{IMG}}faq-water.webp" alt="">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="en-title">{{H:contact}}</div>
+    <div class="cbody">
+    <p class="intro">初次來訪建議預約面診，我們會留足夠的時間了解你的膚況與想改善的地方，再一起決定要不要開始。</p>
+    <div class="btns"><a class="btn" href="https://neocore.hk/wa/da.0.2004262745.CHI.0.53" target="_blank" rel="noopener">線上預約</a><a class="btn" href="https://lin.ee/RuzvvjN" target="_blank" rel="noopener">LINE諮詢</a></div>
+    <div class="finfo">
+      <div class="foot-logo">{{LOGO}}</div>
+      <div class="vline"></div>
+      <div class="info">
+        <div>台北市大安區新生南路二段2號7樓<a class="map" href="https://maps.app.goo.gl/PFeYt7obmSpBt7Ut6" target="_blank" rel="noopener"><svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5 0 9.62 5.5 14 5.5 14S11 9.62 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 110-4 2 2 0 010 4z"/></svg>MAP</a></div>
+        <div>0987-167-852<a class="map ig" href="https://www.instagram.com/sheand_daan_clinic/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a></div>
+        <div>週三至週日 11:00–20:00</div>
+      </div>
+    </div>
+    <p class="legal">本網站內容僅供健康資訊參考，不作為診斷或治療之依據。任何療程之適用性、次數、間隔與結果均因個人體質、膚況與生活習慣而異，須經醫師親自面診評估後決定。<br>蒔恩美學診所｜台北市大安區新生南路二段2號7樓</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// 左側索引：捲動時標示目前段落
+const tix=[...document.querySelectorAll('.tindex a')];
+if(tix.length){
+  const secs=tix.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const mark=()=>{
+    const line=innerHeight*0.35;
+    let cur=0;
+    secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<=line) cur=i; });
+    tix.forEach((a,i)=>a.setAttribute('aria-current', i===cur?'true':'false'));
+  };
+  let t; addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(mark,60)},{passive:true});
+  addEventListener('resize',mark); mark();
+}
+// 捲動淡入
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

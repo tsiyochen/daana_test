@@ -24,6 +24,14 @@ HEADINGS = {
     "team":       "Our Team",
     "faq":        "FAQ",
     "contact":    "Contact",
+    # 療程頁（/treatments/<slug>/）
+    "overview":   "Overview",
+    "concerns":   "Concerns",
+    "spec":       "Specification",
+    "care":       "Treatment & Care",
+    "beforeafter": "Before & After",
+    # 療程頁的 Hero 標題，一個療程一條
+    "t-hifu":     "Ultraformer MP",
 }
 
 

@@ -69,6 +69,7 @@ PAGES = [
          srcs=["home.tpl.html", "docs.html"]),
     dict(tpl="cultivation.tpl.html", route="cultivation/"),  # 蘊膚計畫
     dict(tpl="opening.tpl.html",     route="opening/"),      # 開幕邀請卡
+    dict(tpl="treatment-hifu.tpl.html", route="treatments/hifu/"),  # 海芙音波媚必提
 ]
 
 if OPENING_RETIRED:
@@ -211,7 +212,7 @@ def render(tpl_text, env, depth=0):
     s = s.replace("{{IMG}}", up + "images/")
     s = s.replace("{{BASEURL}}", BASEURL[env])
     s = s.replace("{{EVENT_DATES}}", OPENING["start_utc"] + "/" + OPENING["end_utc"])
-    s = re.sub(r"\{\{H:([a-z]+)\}\}", lambda m: heading_svg(m.group(1)), s)
+    s = re.sub(r"\{\{H:([a-z0-9-]+)\}\}", lambda m: heading_svg(m.group(1)), s)
     # 導覽連結改寫：換算成從目前頁面出發的相對路徑
     for src, route in LINKS.items():
         s = s.replace(f'href="{src}"', f'href="{(up + route) or "./"}"')
