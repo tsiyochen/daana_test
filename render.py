@@ -58,6 +58,9 @@ OPENING = dict(
     end_utc   = "20261206T120000Z",   # 台北 20:00 散場
 )
 
+sys.path.insert(0, str(ROOT / "site-src"))
+from treatments import TREATMENTS          # noqa: E402
+
 # ── 頁面定義 ────────────────────────────────────────────
 # tpl        site-src 底下的模板
 # test_out   測試站輸出路徑（相對 repo 根目錄）
@@ -69,7 +72,11 @@ PAGES = [
          srcs=["home.tpl.html", "docs.html"]),
     dict(tpl="cultivation.tpl.html", route="cultivation/"),  # 蘊膚計畫
     dict(tpl="opening.tpl.html",     route="opening/"),      # 開幕邀請卡
-    dict(tpl="treatment-hifu.tpl.html", route="treatments/hifu/"),  # 海芙音波媚必提
+    # 療程頁：內容在 site-src/treatments.py，版面共用 treatment.tpl.html。
+    # 要新增療程就改那個檔，這裡不用動。
+    *[dict(tpl="treatment.tpl.html", route=f"treatments/{t['slug']}/", treatment=t,
+           srcs=["treatment.tpl.html", "treatments.py"])
+      for t in TREATMENTS],
 ]
 
 if OPENING_RETIRED:
@@ -203,9 +210,24 @@ def sitemap_xml():
             + "\n".join(rows) + "\n</urlset>\n")
 
 
-def render(tpl_text, env, depth=0):
+def treatment_block(t):
+    """把一筆療程資料展開成 {{T:...}} 的對照表"""
+    idx = "\n".join(f'        <li><a href="#{a}">{z}</a></li>' for a, z in t["index"])
+    faq = "\n".join(f'        <details><summary>{q}</summary><p>{a}</p></details>'
+                     for q, a in t["faq"]) or \
+          '        <p class="todo">待補　請提供常見問題</p>'
+    en = heading_svg(t["entitle"]) if t.get("entitle") else \
+         f'<span class="en-fallback">{t["zh"]}</span>'
+    return {"slug": t["slug"], "zh": t["zh"], "desc": t["desc"], "hero": t["hero"],
+            "entitle": en, "index": idx, "sections": t["sections"], "faq": faq}
+
+
+def render(tpl_text, env, depth=0, treatment=None):
     up = "../" * depth
     s = tpl_text
+    if treatment:
+        for k, v in treatment_block(treatment).items():
+            s = s.replace("{{T:%s}}" % k, v)
     s = s.replace("{{LOGO}}", logo_svg())
     # DOCS 要先插入，它裡面也有 {{IMG}}；順序反了會留下沒換掉的佔位符
     s = s.replace("{{DOCS_BLOCK}}", docs_block())
@@ -276,7 +298,7 @@ def main():
         out_test = ROOT / rel
         out_test.parent.mkdir(parents=True, exist_ok=True)
         depth = p["route"].count("/")
-        html_test = render(tpl, "test", depth)
+        html_test = render(tpl, "test", depth, p.get("treatment"))
         if p["route"] == "opening/" and OPENING["date_cn"] not in html_test:
             sys.exit(f'opening.tpl.html 裡找不到 {OPENING["date_cn"]}。'
                      "邀請卡上的日期和行事曆檔對不起來了，兩邊要一起改。")
@@ -290,7 +312,7 @@ def main():
                 continue
             out_prod = DIST / rel
             out_prod.parent.mkdir(parents=True, exist_ok=True)
-            out_prod.write_text(render(tpl, "prod", depth), encoding="utf-8")
+            out_prod.write_text(render(tpl, "prod", depth, p.get("treatment")), encoding="utf-8")
             print(f"  正式站  /{p['route']:16} {out_prod.stat().st_size/1024:6.0f} KB")
 
     # 3b. 行事曆檔。謝卡上的「加入行事曆」按鈕指向 opening/sheand-opening.ics。

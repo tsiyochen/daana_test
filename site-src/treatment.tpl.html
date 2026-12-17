@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>海芙音波媚必提 Ultraformer MPT｜蒔恩美學診所 SHE AND</title>
+<title>{{T:zh}}｜蒔恩美學診所 SHE AND</title>
 <link rel="icon" href="{{IMG}}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{{IMG}}favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="{{IMG}}apple-touch-icon.png">
@@ -13,12 +13,12 @@
      標題與說明都取自這一頁自己的文字，沒有另外寫。 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="蒔恩美學診所 SHE AND">
-<meta property="og:title" content="海芙音波媚必提 Ultraformer MPT｜蒔恩美學診所 SHE AND">
-<meta property="og:description" content="媚必提音波拉皮 Ultraformer MPT 是海芙音波系列中最新推出的旗艦級儀器，透過革命性的「微脈衝技術」，能在更短的時間內達到更佳的緊緻提拉效果。">
+<meta property="og:title" content="{{T:zh}}｜蒔恩美學診所 SHE AND">
+<meta property="og:description" content="{{T:desc}}">
 <meta property="og:image" content="{{BASEURL}}images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="{{BASEURL}}treatments/hifu/">
+<meta property="og:url" content="{{BASEURL}}treatments/{{T:slug}}/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,8 +183,11 @@ html:has(.testbar){scroll-padding-top:104px}
   font-size:calc(24px * var(--k));line-height:1.21}
 .care p{margin-top:21px;font-weight:400;color:#4D4D4D;letter-spacing:.05em;
   font-size:calc(24px * var(--k));line-height:1.21}
-.care .todo{color:#B8624B;background:var(--clay-soft);padding:6px 12px;
-  border-radius:4px;display:inline-block;font-size:calc(16px * var(--k))}
+.todo{color:#B8624B;background:var(--clay-soft);padding:6px 12px;
+  border-radius:4px;display:inline-block;font-size:calc(16px * var(--k));line-height:1.6}
+/* 英文機種名還沒確認時，先用中文字樣頂著（IvyMode 要先轉成 SVG 才能用） */
+.en-fallback{display:block;color:inherit;font-weight:300;letter-spacing:.06em;
+  font-size:clamp(34px,4.8vw + 14px,86px);line-height:1.2}
 
 /* 療程前後對比 */
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:30px}
@@ -301,10 +304,10 @@ details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px
 
 <!-- HERO -->
 <section class="thero">
-  <img src="{{IMG}}hifu-hero.webp" alt="海芙音波媚必提 Ultraformer MPT">
+  <img src="{{IMG}}{{T:hero}}" alt="{{T:zh}}">
   <div class="copy">
-    <div class="en-title">{{H:t-hifu}}</div>
-    <h1>海芙音波媚必提</h1>
+    <div class="en-title">{{T:entitle}}</div>
+    <h1>{{T:zh}}</h1>
   </div>
 </section>
 
@@ -312,127 +315,12 @@ details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px
   <!-- 左側索引：捲動時標示目前段落 -->
   <nav class="tindex" aria-label="本頁內容">
     <ol>
-        <li><a href="#overview">療程介紹</a></li>
-        <li><a href="#concerns">適用需求與部位</a></li>
-        <li><a href="#spec">規格與技術</a></li>
-        <li><a href="#care">療程規劃與照護</a></li>
-        <li><a href="#beforeafter">療程前後對比</a></li>
-        <li><a href="#faq">常見問題</a></li>
+{{T:index}}
     </ol>
   </nav>
 
   <div class="tcontent">
-
-    <section class="tsec reveal" id="overview">
-      <div class="en-title">{{H:overview}}</div>
-      <h2>療程介紹</h2>
-      <div class="body">
-        <p>媚必提音波拉皮 Ultraformer MPT 是海芙音波系列中最新推出的旗艦級儀器，透過革命性的「微脈衝技術」(Micro-Pulsed Technology)，能在更短的時間內達到更佳的緊緻提拉效果，可說是目前市場上最先進的音波拉提儀器之一。</p>
-        <p>不同於傳統海芙音波的標準模式，媚必提獨家的 MP 微脈衝模式能將每條熱能線再細分為 417 個精準熱凝結點，並以連續高速輸出的方式，大幅提高治療效率。加上 10 種探頭共 20 款組合模式，能夠全方位深入治療不同深度和部位，讓拉提效果無遺漏死角。</p>
-        <p>這個嶄新的治療概念，就宛如在肌膚下埋設穩固的「鋼索」，使熱能線能將 65-75°C 的高溫準確送達目標。不僅能立即收縮肌膚，更能長期刺激膠原蛋白重生，為你打造緊實的年輕輪廓。</p>
-      </div>
-    </section>
-
-    <section class="tsec tconcerns reveal" id="concerns">
-      <img src="{{IMG}}hifu-concerns.webp" alt="">
-      <div class="en-title">{{H:concerns}}</div>
-      <h2>適用需求與部位</h2>
-      <div class="tags">
-        <span>眼周細紋</span><span>法令紋</span><span>雙下巴</span><span>頸部鬆弛</span><span>雕塑線條</span>
-      </div>
-    </section>
-
-    <section class="tsec reveal" id="spec">
-      <div class="en-title">{{H:spec}}</div>
-      <h2>規格與技術</h2>
-      <table class="ttable">
-        <thead><tr><th>比較項目</th><th>海芙音波媚必提第四代</th><th>海芙音波第三代</th></tr></thead>
-        <tbody>
-          <tr><td>治療原理</td><td>MPT 技術使熱能更密集，分層疊加產生容積式加熱效果</td><td>透過聚焦 TCP 熱凝固點產生熱能</td></tr>
-          <tr><td>治療模式</td><td>標準模式、連續聚焦模式（MP 模式）</td><td>標準模式</td></tr>
-          <tr><td>探頭數量</td><td>10 種（7 種標準 + 3 種圓周探頭）</td><td>7 種標準探頭</td></tr>
-          <tr><td>擊發方式</td><td>雙向擊發，治療速度提升 2.5 倍</td><td>單向擊發</td></tr>
-          <tr><td>痛感程度</td><td>近乎無痛</td><td>輕微刺痛</td></tr>
-          <tr><td>維持時間</td><td>約 12-18 個月</td><td>約 12 個月</td></tr>
-          <tr><td>HIFU 導入功能</td><td>有</td><td>無</td></tr>
-        </tbody>
-      </table>
-      <p class="after">第四代的最大亮點在於 360 度零死角完全覆蓋治療，相比第三代的直線點陣模式，能夠更全面地處理治療區域。特別是新增的 3 種圓周探頭，能夠精準貼合肌膚弧度，達到更精細的治療效果。</p>
-
-      <div class="tsub">
-        <h3>「海芙音波 媚必提第四代」 探頭功能</h3>
-        <p>傳統音波探頭大多只能單點發熱，無法靈活應對不同部位的膚況與輪廓曲線，而媚必提第四代則搭載了 10 款探頭、20 種模式，無論是臉部輪廓、眼周細紋，或是大腿與腹部的肌膚鬆弛，都能量身打造最合適的拉提策略。</p>
-        <p>例如，有些顧客希望改善「雙下巴」，同時又不想錯過「眼周細紋撫平」的效果，在過去可能需要分別施作兩種療程。但第四代媚必提可透過 1.5mm 與 4.5mm 探頭的組合，一次完成表層緊緻與深層拉提，療程時間縮短，效果更全面。</p>
-      </div>
-      <table class="ttable">
-        <thead><tr><th>埋頭深度</th><th>功能說明</th><th>功能簡述</th></tr></thead>
-        <tbody>
-          <tr><td>1.5 mm</td><td>眼周、嘴角、頸紋</td><td>改善細紋、促進表層膠原蛋白新生</td></tr>
-          <tr><td>2.0 mm</td><td>前額、法令紋</td><td>表皮下層緊實</td></tr>
-          <tr><td>3.0 mm</td><td>臉頰、下巴</td><td>中層膠原蛋白增生、提升輪廓線清晰度</td></tr>
-          <tr><td>4.5 mm</td><td>下顎線、雙下巴、頸部</td><td>深層筋膜層拉提</td></tr>
-          <tr><td>6.0 mm</td><td>手臂、腰部</td><td>軟組織緊實</td></tr>
-          <tr><td>9.0 mm</td><td>腹部、大腿</td><td>深層緊膚、改善橘皮紋</td></tr>
-          <tr><td>13.0 mm</td><td>大腿後側、臀部</td><td>雕塑體態、減少脂肪堆積</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- 設計稿這一段整段是佔位（大標大標／內文內文）。
-         內容改用舊站 daesthetic.com.tw/ultraformer/ 的「探頭組合比較」段落，是診所自己的文案。 -->
-    <section class="tsec reveal" id="spec2">
-      <div class="en-title">{{H:spec}}</div>
-      <h2>規格與技術</h2>
-      <div class="tsub" style="margin-top:37px">
-        <h3>海芙音波媚必提第四代探頭組合比較</h3>
-        <p>第四代海芙音波媚必提除了微脈衝技術之外，媚必提的探頭規格也是過去海芙音波系列所沒有的多元組合。首先，媚必提一次就集結了 7 層深度的標準探頭 (1.5mm-9.0mm)，不像其他電音波設備需要頻繁更換探頭纜線。</p>
-        <p>而最令人矚目的莫過於新增的 3 種圓周筆狀探頭 Ultrabooster Handpiece (1.5/3.0/4.5mm)，能夠補足標準棒狀探頭無法到達的區域與死角。特別是 1.5mm 的淺層探頭，能對真皮層做立體式容積加熱，對細紋、皺紋、膚色等問題都有一針見血的改善效果。</p>
-      </div>
-      <table class="ttable">
-        <thead><tr><th>探頭種類</th><th>標準探頭 Ultra F Handpiece</th><th>圓周探頭 Ultrabooster Handpiece</th></tr></thead>
-        <tbody>
-          <tr><td>治療深度</td><td>1.5mm、2.0mm、3.0mm、4.5mm、6.0mm、9.0mm、10.5mm、13.0mm</td><td>1.5mm、2.0mm、3.0mm、4.5mm</td></tr>
-          <tr><td>應用特色</td><td>全面性治療各層膚質</td><td>精準補足死角與細部位</td></tr>
-        </tbody>
-      </table>
-      <p class="after">此外，除了加熱肌膚組織外，媚必提還開創了「DSB 導入精華」的功能，可以搭配圓周探頭將營養液滲透至真皮層，達到保濕美白的雙重照護。</p>
-    </section>
-
-    <section class="tsec reveal" id="care">
-      <div class="en-title">{{H:care}}</div>
-      <h2>療程規劃與照護</h2>
-      <div class="steps">
-        <div class="step"><div class="no">01</div><h4>醫師評估</h4></div>
-        <div class="step"><div class="no">02</div><h4>療程規劃</h4></div>
-        <div class="step"><div class="no">03</div><h4>施作與照護</h4></div>
-      </div>
-      <div class="care">
-        <div><h5>術前評估與告知事項</h5><p class="todo">待補　請醫師提供</p></div>
-        <div><h5>常見反應與恢復</h5><p class="todo">待補　請醫師提供</p></div>
-        <div><h5>施作前準備</h5><p class="todo">待補　請醫師提供</p></div>
-        <div><h5>日常照護與注意事項</h5><p class="todo">待補　請醫師提供</p></div>
-        <div><h5>不適合施作的情況</h5><p class="todo">待補　請醫師提供</p></div>
-        <div><h5>需要聯繫診所的狀況</h5><p class="todo">待補　請醫師提供</p></div>
-      </div>
-    </section>
-
-    <section class="tsec reveal" id="beforeafter">
-      <div class="en-title">{{H:beforeafter}}</div>
-      <h2>療程前後對比</h2>
-      <div class="ba">
-        <figure>
-          <img src="{{IMG}}hifu-before-1.webp" alt="療程前">
-          <img src="{{IMG}}hifu-after-1.webp" alt="療程後">
-          <figcaption><span>Before</span><span>After</span></figcaption>
-        </figure>
-        <figure>
-          <img src="{{IMG}}hifu-before-2.webp" alt="療程前">
-          <img src="{{IMG}}hifu-after-2.webp" alt="療程後">
-          <figcaption><span>Before</span><span>After</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
+{{T:sections}}
   </div>
 </div>
 
@@ -442,10 +330,7 @@ details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px
     <div class="reveal">
       <div class="en-title">{{H:faq}}</div>
       <div class="list">
-        <details><summary>海芙音波媚必提會痛嗎？</summary><p>海芙音波媚必提第四代擁有獨家微脈衝技術，治療過程溫和且近乎無痛。相比傳統音波療程，明顯改善了治療過程中可能產生的痠痛感和術後腫脹。大多數受試者反饋施打過程快速又舒適，整體治療時間縮短至 30 分鐘以內。</p></details>
-        <details><summary>海芙音波媚必提效果可以維持多久？</summary><p>根據臨床數據顯示，海芙音波媚必提的效果平均可維持 12-18 個月。治療後當下就能立即感受到臉部變緊實、輪廓線拉提的效果，最佳效果在術後 3 個月呈現。期間因為膠原蛋白持續增生重組，可以觀察到毛孔逐漸縮小、膚質變好、輪廓線條立體等改善。</p></details>
-        <details><summary>海芙音波媚必提適合哪些部位？</summary><p>海芙音波媚必提是台灣唯一獲得衛福部核准「適用全身肌膚」緊實的音波拉提儀器。臉部方面可應用於眼周、前額、雙頰、雙下巴、頸部；身體方面則適用於手臂、腹部、腰部、前胸、大腿、臀部等部位。</p></details>
-        <details><summary>海芙音波媚必提需要修復期嗎？</summary><p>海芙音波媚必提屬於非侵入式療程，不會造成開放性傷口，無需術後修復期。治療完可立即上妝，不影響日常生活。少部分人可能出現術後治療部位輕微泛紅，屬正常現象，通常數小時內會自然消退。</p></details>
+{{T:faq}}
       </div>
     </div>
     <img class="reveal" src="{{IMG}}faq-water.webp" alt="">

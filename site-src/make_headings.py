@@ -31,7 +31,8 @@ HEADINGS = {
     "care":       "Treatment & Care",
     "beforeafter": "Before & After",
     # 療程頁的 Hero 標題，一個療程一條
-    "t-hifu":     "Ultraformer MP",
+    "t-hifu":         "Ultraformer MP",
+    "t-skin-booster": "Derma Shine",
 }
 
 
