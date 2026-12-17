@@ -2,12 +2,26 @@
 
 從 Figma REST API 抓下來的節點樹。**查設計稿數值先用這裡，不要重打 API。**
 
+**兩個 Figma 檔案**，節點 id 不衝突，工具會一起載入。
+
+### 首頁與蘊膚計畫　fileKey `1CJ813QNSVtd6K79XMXzgH`（蒔恩美學 Copy）
+
 | 檔案 | 內容 |
 |---|---|
 | `node_633_963.json` | DESKTOP FINAL　1440×10274 |
 | `node_633_1290.json` | MOBILE FINAL　402×7493 |
 | `node_653_916.json` | Typography |
 | `node_535_1382.json` | About 輪播的元件集（535:1831，五個變體）|
+
+### 療程頁　fileKey `nJFo0S4mk6QBLoPNumFQiP`（美學視野 for web）
+
+| 檔案 | 內容 |
+|---|---|
+| `node_1212_1343.json` | 療程模板　1440×12619（畫板標 900，但 clipsContent=false）|
+
+檔名寫「美學視野」，內容其實是**單一療程介紹頁**，範例是 Ultraformer MPT。
+同檔案還有一個 `1152:724` Reel Cover Template（1080×1920，IG 用，不是網頁）。
+這個檔案**沒有手機版畫板**。
 
 ## 怎麼查
 

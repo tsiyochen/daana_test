@@ -1,0 +1,242 @@
+<title>蒔恩預約流程色彩規範</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* 版面：單欄規格書，色票 → 程式碼 → 元件表 → 待修正清單；表格在窄螢幕內部橫向捲動 */
+:root{
+  --bg:#F7F5F2; --surface:#FFFFFF; --fg:#2E2F2D; --muted:#6B6862; --rule:#E2DED8; --accent:#5B7A70; --warn:#B2533D; --warn-bg:#FBEDE8;
+  --sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C1D1C; --surface:#252624; --fg:#ECEAE6; --muted:#A8A49E; --rule:#3A3B38; --accent:#9FBDB3; --warn:#F0A08B; --warn-bg:#3A2621; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1D1C; --surface:#252624; --fg:#ECEAE6; --muted:#A8A49E; --rule:#3A3B38; --accent:#9FBDB3; --warn:#F0A08B; --warn-bg:#3A2621; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);margin:0;line-height:1.7}
+.wrap{max-width:880px;margin:0 auto;padding-inline:16px;padding-block:48px 80px}
+h1{font-size:28px;font-weight:700;letter-spacing:.04em;margin:0;text-wrap:balance}
+.lead{color:var(--muted);margin:8px 0 0;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--muted)}
+h2{font-size:19px;font-weight:700;margin:56px 0 6px;letter-spacing:.03em;text-wrap:balance}
+h2 + p{color:var(--muted);margin:0 0 16px;font-size:14px;max-width:62ch}
+h3{font-size:15px;font-weight:700;margin:28px 0 8px}
+code,.hex{font-family:var(--mono);font-size:.92em}
+nav{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:13px;color:var(--fg);text-decoration:none;border:1px solid var(--rule);background:var(--surface);padding:4px 12px;border-radius:99px}
+nav a:hover{border-color:var(--accent)}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 色票 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{background:var(--surface);border:1px solid var(--rule);border-radius:10px;overflow:hidden;min-width:0}
+.sw i{display:block;height:72px;border-bottom:1px solid var(--rule)}
+.sw div{padding:10px 12px 12px}
+.sw b{display:block;font-size:14px}
+.sw .hex{display:block;font-size:13px;margin-top:2px}
+.sw small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;border:1px solid var(--rule);color:var(--muted);margin-left:4px;vertical-align:1px}
+
+/* 表格 */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.06em;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.c{white-space:nowrap}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.15);vertical-align:-2px;margin-right:6px}
+.grp td{background:var(--bg);font-weight:700;font-size:13px}
+
+/* 程式碼 */
+.code{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.65}
+.code button{position:absolute;top:10px;right:10px;font:inherit;font-size:12px;border:1px solid var(--rule);background:var(--bg);color:var(--fg);padding:3px 10px;border-radius:6px;cursor:pointer}
+
+/* 待修正 */
+.issues{display:grid;gap:10px;padding:0;margin:0;list-style:none;counter-reset:i}
+.issues li{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--warn);border-radius:8px;padding:12px 16px;counter-increment:i;min-width:0}
+.issues li b{display:block;font-size:14px}
+.issues li b::before{content:counter(i) "．";color:var(--warn)}
+.issues li span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.note{background:var(--warn-bg);border-radius:8px;padding:12px 16px;font-size:13.5px;margin-top:14px}
+@media (prefers-reduced-motion:no-preference){nav a{transition:border-color .15s}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>蒔恩預約流程色彩規範</h1>
+  <p class="lead">手機預約流程（輸入電話 → 基本資料 → 預約資料 → 預約完成）的用色規格，配色採 A 版：米白底、深綠字、陶土橘按鈕。字級、字距、圓角以 Canva 稿第 8–13 頁 GUIDE 為準，本文件只管顏色。</p>
+  <div class="meta"><span>設計稿：Canva「蒔恩 預約連結」13 頁</span><span>版本：2026-10-10</span></div>
+  <nav aria-label="目錄">
+    <a href="#tokens">色票</a><a href="#css">CSS 變數</a><a href="#components">元件用色</a><a href="#pages">各頁用色</a><a href="#legacy">舊色對照</a><a href="#issues">Canva 稿待修正</a><a href="#type">字體</a>
+  </nav>
+</header>
+
+<section id="tokens">
+  <h2>色票</h2>
+  <p>前四色是蒔恩官方色票；深綠、灰階為衍生色。畫面上只能出現這張表裡的顏色。</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:#F3ECE6"></i><div><b>米白<span class="tag">官方</span></b><span class="hex">#F3ECE6</span><small>頁面底色</small></div></div>
+    <div class="sw"><i style="background:#5B7A70"></i><div><b>深綠<span class="tag">衍生</span></b><span class="hex">#5B7A70</span><small>所有文字、logo、日曆標題列、選取日</small></div></div>
+    <div class="sw"><i style="background:#E39782"></i><div><b>陶土橘<span class="tag">官方</span></b><span class="hex">#E39782</span><small>主要按鈕底色，畫面唯一的彩色</small></div></div>
+    <div class="sw"><i style="background:#8CAAA0"></i><div><b>主綠<span class="tag">官方</span></b><span class="hex">#8CAAA0</span><small>過場頁 logo</small></div></div>
+    <div class="sw"><i style="background:#BCCFC9"></i><div><b>淺霧綠<span class="tag">官方</span></b><span class="hex">#BCCFC9</span><small>輸入框邊框、日曆格線、分隔線</small></div></div>
+    <div class="sw"><i style="background:#FFFFFF"></i><div><b>白</b><span class="hex">#FFFFFF</span><small>按鈕文字、輸入框、日曆、預約卡片底色</small></div></div>
+    <div class="sw"><i style="background:#E9E9E9"></i><div><b>淺灰</b><span class="hex">#E9E9E9</span><small>日曆不可選日期底色</small></div></div>
+    <div class="sw"><i style="background:#A5A5A5"></i><div><b>中灰</b><span class="hex">#A5A5A5</span><small>日曆不可選日期文字</small></div></div>
+  </div>
+</section>
+
+<section id="css">
+  <h2>CSS 變數</h2>
+  <p>可直接貼進專案。命名與蒔恩官網 <code>site-src</code> 一致（<code>--sage</code>、<code>--clay</code> 等），方便日後共用。</p>
+  <div class="code">
+    <button type="button" id="copy-css">複製</button>
+<pre id="css-src">:root {
+  /* 蒔恩官方色票 */
+  --cream:      #F3ECE6;  /* 米白：頁面底色 */
+  --sage:       #8CAAA0;  /* 主綠：過場頁 logo */
+  --sage-mist:  #BCCFC9;  /* 淺霧綠：邊框、格線 */
+  --clay:       #E39782;  /* 陶土橘：主要按鈕 */
+  /* 衍生色 */
+  --sage-deep:  #5B7A70;  /* 深綠：文字、logo */
+  --white:      #FFFFFF;
+  --grey-100:   #E9E9E9;  /* 不可選日期底 */
+  --grey-400:   #A5A5A5;  /* 不可選日期字 */
+
+  /* 語意變數 */
+  --page-bg:         var(--cream);
+  --text:            var(--sage-deep);
+  --btn-bg:          var(--clay);
+  --btn-text:        var(--white);
+  --field-bg:        var(--white);
+  --field-border:    var(--sage-mist);
+  --card-bg:         var(--white);
+  --cal-header-bg:   var(--sage-deep);
+  --cal-header-text: var(--white);
+  --day-text:        var(--sage-deep);
+  --day-border:      var(--sage-mist);
+  --day-selected-bg: var(--sage-deep);
+  --day-selected-text: var(--white);
+  --day-disabled-bg: var(--grey-100);
+  --day-disabled-text: var(--grey-400);
+}</pre>
+  </div>
+</section>
+
+<section id="components">
+  <h2>元件用色</h2>
+  <p>同一種元件在每一頁都用同一組顏色，不因頁面不同而變。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>元件</th><th>部位</th><th>色號</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="4">頁面</td></tr>
+      <tr><td>一般頁面</td><td>底色</td><td class="c"><span class="dot" style="background:#F3ECE6"></span><code>#F3ECE6</code></td><td></td></tr>
+      <tr><td>過場頁（第 7 頁）</td><td>底色</td><td class="c"><span class="dot" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td>logo 用主綠 <code>#8CAAA0</code></td></tr>
+      <tr><td>照片頁（第 1 頁）</td><td>照片上的薄層</td><td class="c"><span class="dot" style="background:#F3ECE6"></span><code>#F3ECE6</code></td><td>透明度依 Canva 稿；用途是讓深綠字讀得清楚</td></tr>
+      <tr class="grp"><td colspan="4">文字與 logo</td></tr>
+      <tr><td>Logo</td><td>一般頁</td><td class="c"><span class="dot" style="background:#5B7A70"></span><code>#5B7A70</code></td><td>SVG 單色，用 <code>currentColor</code> 控制</td></tr>
+      <tr><td>標題、說明文字</td><td>文字</td><td class="c"><span class="dot" style="background:#5B7A70"></span><code>#5B7A70</code></td><td>請輸入電話號碼、您的預約已確認、介紹文字、感謝預約</td></tr>
+      <tr><td>欄位標籤</td><td>文字</td><td class="c"><span class="dot" style="background:#5B7A70"></span><code>#5B7A70</code></td><td>電話*、預約診所* 等</td></tr>
+      <tr><td>標語</td><td>文字</td><td class="c"><span class="dot" style="background:#5B7A70"></span><code>#5B7A70</code></td><td>Precise Care, Ultimate Radiance.</td></tr>
+      <tr class="grp"><td colspan="4">表單</td></tr>
+      <tr><td>輸入框</td><td>底色</td><td class="c"><span class="dot" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td>不透明</td></tr>
+      <tr><td>輸入框</td><td>邊框</td><td class="c"><span class="dot" style="background:#BCCFC9"></span><code>#BCCFC9</code></td><td>1px；聚焦時可改 <code>#5B7A70</code></td></tr>
+      <tr><td>主要按鈕</td><td>底色</td><td class="c"><span class="dot" style="background:#E39782"></span><code>#E39782</code></td><td>確認、下一步、開始預約</td></tr>
+      <tr><td>主要按鈕</td><td>文字</td><td class="c"><span class="dot" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td>與官網按鈕相同</td></tr>
+      <tr class="grp"><td colspan="4">日曆</td></tr>
+      <tr><td>日曆外框</td><td>底色</td><td class="c"><span class="dot" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td></td></tr>
+      <tr><td>標題列「預約日期」</td><td>底色 / 文字</td><td class="c"><span class="dot" style="background:#5B7A70"></span><code>#5B7A70</code> / <code>#FFFFFF</code></td><td></td></tr>
+      <tr><td>月份、左右箭頭</td><td>文字 / 圓形底</td><td class="c"><span class="dot" style="background:#5B7A70"></span><code>#5B7A70</code> / <code>#5B7A70</code></td><td>箭頭符號 <code>#FFFFFF</code></td></tr>
+      <tr><td>一般日期</td><td>底色 / 文字 / 格線</td><td class="c"><code>#FFFFFF</code> / <code>#5B7A70</code> / <code>#BCCFC9</code></td><td></td></tr>
+      <tr><td>選取日期</td><td>底色 / 文字</td><td class="c"><span class="dot" style="background:#5B7A70"></span><code>#5B7A70</code> / <code>#FFFFFF</code></td><td></td></tr>
+      <tr><td>不可選日期</td><td>底色 / 文字</td><td class="c"><span class="dot" style="background:#E9E9E9"></span><code>#E9E9E9</code> / <code>#A5A5A5</code></td><td>上個月、已過、額滿</td></tr>
+      <tr class="grp"><td colspan="4">預約完成卡片</td></tr>
+      <tr><td>卡片</td><td>底色</td><td class="c"><span class="dot" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td></td></tr>
+      <tr><td>卡片</td><td>全部文字</td><td class="c"><span class="dot" style="background:#5B7A70"></span><code>#5B7A70</code></td><td>小標一般字重，內容粗體，以字重區分</td></tr>
+      <tr><td>姓名下方分隔線</td><td>線</td><td class="c"><span class="dot" style="background:#BCCFC9"></span><code>#BCCFC9</code></td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pages">
+  <h2>各頁用色</h2>
+  <p>頁碼對應 Canva 稿。除了第 1 頁有照片、第 7 頁是白底，其他頁都是米白底加深綠字。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>頁</th><th>畫面</th><th>底色</th><th>會用到的元件</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>輸入電話</td><td>照片 + 米白薄層</td><td>logo、說明文字、輸入框、主要按鈕、標語</td></tr>
+      <tr><td>2</td><td>基本資料</td><td><code>#F3ECE6</code></td><td>logo、欄位標籤 ×4、輸入框 ×4、主要按鈕、標語</td></tr>
+      <tr><td>3</td><td>開始預約</td><td><code>#F3ECE6</code></td><td>logo、介紹文字、主要按鈕</td></tr>
+      <tr><td>4</td><td>預約資料</td><td><code>#F3ECE6</code></td><td>logo、欄位標籤 ×5、輸入框 ×5、主要按鈕、標語</td></tr>
+      <tr><td>5</td><td>預約資料＋日曆</td><td><code>#F3ECE6</code></td><td>同第 4 頁，加上日曆彈窗</td></tr>
+      <tr><td>6</td><td>預約完成</td><td><code>#F3ECE6</code></td><td>logo、標題、預約卡片、感謝文字</td></tr>
+      <tr><td>7</td><td>過場</td><td><code>#FFFFFF</code></td><td>logo（主綠 <code>#8CAAA0</code>）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="legacy">
+  <h2>舊色對照</h2>
+  <p>這份稿是從蒂恩的預約頁改來的。如果程式裡已經寫了舊色碼，照這張表替換；舊色碼一個都不應該留下。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>舊色（蒂恩）</th><th>舊用途</th><th>新色（蒔恩）</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><span class="dot" style="background:#685654"></span><code>#685654</code></td><td>頁面底色</td><td class="c"><code>#F3ECE6</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#685654"></span><code>#685654</code></td><td>按鈕文字</td><td class="c"><code>#FFFFFF</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#685654"></span><code>#685654</code></td><td>日曆標題列、日期文字、卡片文字</td><td class="c"><code>#5B7A70</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#F7EFED"></span><code>#F7EFED</code></td><td>一般文字</td><td class="c"><code>#5B7A70</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#F7EFED"></span><code>#F7EFED</code></td><td>按鈕底色</td><td class="c"><code>#E39782</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#F7EFED"></span><code>#F7EFED</code></td><td>輸入框（透明度 34%）</td><td class="c"><code>#FFFFFF</code> + 邊框 <code>#BCCFC9</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#EDB8CE"></span><code>#EDB8CE</code></td><td>標語、logo、完成頁標題</td><td class="c"><code>#5B7A70</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#F1E8E0"></span><code>#F1E8E0</code></td><td>日曆箭頭底</td><td class="c"><code>#5B7A70</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#CFC8C3"></span><code>#CFC8C3</code></td><td>不可選日期底</td><td class="c"><code>#E9E9E9</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#C5AC99"></span><code>#C5AC99</code></td><td>選取日期底、格線</td><td class="c"><code>#5B7A70</code>（選取）／<code>#BCCFC9</code>（格線）</td></tr>
+      <tr><td class="c"><span class="dot" style="background:#BC9E87"></span><code>#BC9E87</code></td><td>選取日期文字</td><td class="c"><code>#FFFFFF</code></td></tr>
+      <tr><td class="c"><span class="dot" style="background:#C7A68D"></span><code>#C7A68D</code></td><td>日期格線</td><td class="c"><code>#BCCFC9</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="issues">
+  <h2>Canva 稿待修正</h2>
+  <p>2026-10-10 檢查 Canva 稿時，下列地方和本規範不一致。以本規範為準；設計端修好前，請工程師不要照 Canva 取色。</p>
+  <ul class="issues">
+    <li><b>第 1 頁 logo 疊了兩個</b><span>兩個 SHE AND logo 上下重疊，應只留一個。</span></li>
+    <li><b>出現色票外的綠 #436158</b><span>第 2、4 頁的標語、第 5 頁部分日期數字、第 6 頁「感謝預約，期待與您相見！」用的是 #436158，應統一為 #5B7A70。</span></li>
+    <li><b>按鈕文字白色不一致</b><span>第 1 頁是 #FFFFF9，第 3 頁是 #F3ECE6，其他頁是 #FFFFFF；統一為 #FFFFFF。</span></li>
+    <li><b>日曆格線還是舊的咖啡色</b><span>第 5 頁日曆仍有 #C5AC99、#C7A68D 的格線，改為 #BCCFC9。</span></li>
+    <li><b>不可選日期看不清楚</b><span>第 5 頁的 28 號，底色和文字都接近 #A5A5A5；底色應為 #E9E9E9。</span></li>
+    <li><b>輸入框幾乎看不見</b><span>目前是半透明白、沒有邊框，放在米白底上很難辨識欄位。建議改為不透明白底加 1px #BCCFC9 邊框。</span></li>
+    <li><b>第 13 頁 GUIDE 的卡片變成陶土橘</b><span>卡片應為白底；深綠字放在陶土橘上對比只有 2.0，讀不清楚。說明文字裡的色號也還是 #685654。</span></li>
+    <li><b>第 8–12 頁 GUIDE 還是蒂恩的舊色</b><span>黑底規格頁上的色號（#F7EFED、#685654、#EDB8CE、#C5AC99 等）尚未更新。字級、字距仍可參考，顏色請以本文件為準。</span></li>
+  </ul>
+  <p class="note">另外兩件不屬於顏色、但交付前要確認：日曆把 9 月排到 31 號（9 月只有 30 天）；預約完成頁的療程「Facial - Wajah Kusam / Acne」是範例資料。</p>
+</section>
+
+<section id="type">
+  <h2>字體</h2>
+  <p>中文全部用 Noto Sans TC。英文與數字目前 Canva 標的是 Calibri，那是蒂恩的規格；建議改用系統字（iOS／macOS 為 SF Pro），與蒔恩官網的 <code>--num</code> 一致：</p>
+  <div class="code"><pre>--sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+--num:  -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;</pre></div>
+  <h3>對比度參考</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>組合</th><th>對比</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>深綠字 <code>#5B7A70</code> on 白 <code>#FFFFFF</code></td><td>4.7</td><td>卡片、日曆內文字，可讀</td></tr>
+      <tr><td>深綠字 <code>#5B7A70</code> on 米白 <code>#F3ECE6</code></td><td>4.0</td><td>頁面文字；小字請勿再調淡</td></tr>
+      <tr><td>白字 on 陶土橘 <code>#E39782</code></td><td>2.3</td><td>與官網一致；按鈕字請維持 14pt 以上、中等字重</td></tr>
+      <tr><td>中灰 <code>#A5A5A5</code> on 淺灰 <code>#E9E9E9</code></td><td>2.0</td><td>僅用於不可選狀態</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>
+
+<script>
+document.getElementById('copy-css').addEventListener('click',function(){
+  var b=this, t=document.getElementById('css-src').textContent;
+  function done(ok){b.textContent=ok?'已複製':'請手動選取';setTimeout(function(){b.textContent='複製'},1600)}
+  try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){sel();done(false)})}catch(e){sel();done(false)}
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('css-src'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+});
+</script>
