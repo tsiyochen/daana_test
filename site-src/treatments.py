@@ -29,10 +29,17 @@ TREATMENTS = [
         ],
     ),
     dict(
-        slug="rf", zh="無雙電波", entitle=None,   # 英文機種名待確認，確認後加進 HEADINGS 再填 "t-rf"
+        slug="rf", zh="無雙電波", entitle="t-rf",
         hero="hero-placeholder.webp",
         desc="待補",
-        index=INDEX, sections=SKELETON, faq=[],
+        index=INDEX,
+        # 規格表只放儀器事實（能量模式、溫度、作用深度、施打方式）。
+        # 參考來源 drxmedgroup.com.tw 是美上美皮膚科的站，不能照抄；
+        # 該頁的「達鳳凰電波八成」「香奈兒等級」是比較性用語，
+        # 廠商小鼠臨床數據（纖維隔膜厚度、脂肪小葉體積）是療效數據，
+        # 兩類在醫療法 86 條下都不宜放，所以都沒收錄。
+        sections='    <section class="tsec reveal" id="overview">\n      <div class="en-title">{{H:overview}}</div>\n      <h2>療程介紹</h2>\n      <div class="body"><p class="todo">待補\u3000請提供文宣資料</p></div>\n    </section>\n\n    <section class="tsec tconcerns reveal" id="concerns">\n      <img src="{{IMG}}hero-placeholder.webp" alt="">\n      <div class="en-title">{{H:concerns}}</div>\n      <h2>適用需求與部位</h2>\n      <div class="tags"><span>臉部鬆弛</span><span>下顎線</span><span>法令紋</span><span>毛孔粗大</span><span>眼周</span></div>\n    </section>\n\n    <section class="tsec reveal" id="spec">\n      <div class="en-title">{{H:spec}}</div>\n      <h2>規格與技術</h2>\n      <div class="body">\n        <p class="todo">以下只有儀器規格，敘述性文案待補</p>\n        <table class="ttable">\n          <thead><tr><th>項目</th><th>內容</th></tr></thead>\n          <tbody>\n            <tr><td>儀器</td><td>Density（衛福部登記名稱：婕禧丹瑟緹諾電波系統）</td></tr>\n            <tr><td>能量模式</td><td>單極與雙極，同一發內依序釋放</td></tr>\n            <tr><td>加熱溫度</td><td>55–65°C</td></tr>\n            <tr><td>施打方式</td><td>臉部轉印格線後定點施打，不採滑打</td></tr>\n            <tr><td>效果顯現</td><td>雙極的膚質改善術後即見；深層緊緻需 1–3 個月膠原增生</td></tr>\n            <tr><td>探頭</td><td class="todo-cell">待診所確認實際配置（臉部 HIGH／ALPHA、眼周、身體）</td></tr>\n            <tr><td>建議發數</td><td class="todo-cell">待診所確認分區發數方案</td></tr>\n          </tbody>\n        </table>\n        <table class="ttable">\n          <thead><tr><th>探頭</th><th>作用深度</th></tr></thead>\n          <tbody>\n            <tr><td>單極 HIGH</td><td>約 4.3 mm</td></tr>\n            <tr><td>單極 ALPHA</td><td>約 4.8 mm</td></tr>\n            <tr><td>雙極</td><td>約 1.0 mm</td></tr>\n          </tbody>\n        </table>\n      </div>\n    </section>\n\n    <section class="tsec reveal" id="care">\n      <div class="en-title">{{H:care}}</div>\n      <h2>療程規劃與照護</h2>\n      <div class="steps">\n        <div class="step"><div class="no">01</div><h4>醫師評估</h4></div>\n        <div class="step"><div class="no">02</div><h4>療程規劃</h4></div>\n        <div class="step"><div class="no">03</div><h4>施作與照護</h4></div>\n      </div>\n      <p class="todo">以下是電波類療程的通用安全事項，上線前請醫師逐條確認與增補</p>\n      <div class="care">\n        <div><h5>術前評估與告知事項</h5><p>體內裝有心臟節律器、去顫器或其他電子裝置者不適合施作。口內有金屬假牙、矯正器或植牙需於術前告知醫師。</p></div>\n        <div><h5>常見反應與恢復</h5><p>術後可能出現暫時性泛紅與熱感，多數在數小時內緩解；一週內可能有輕微水腫。</p></div>\n        <div><h5>施作前準備</h5><p class="todo">待補\u3000請提供文宣資料</p></div>\n        <div><h5>日常照護與注意事項</h5><p class="todo">待補\u3000請提供文宣資料</p></div>\n        <div><h5>不適合施作的情況</h5><p class="todo">待補\u3000請提供文宣資料</p></div>\n        <div><h5>需要聯繫診所的狀況</h5><p>施作部位出現水泡、持續加劇的疼痛，或泛紅腫脹超過預期時間未緩解，請聯繫診所。</p></div>\n      </div>\n    </section>',
+        faq=[],
     ),
     dict(
         slug="skin-booster", zh="德瑪莎水光", entitle="t-skin-booster",
