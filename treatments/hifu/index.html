@@ -128,6 +128,13 @@ html:has(.testbar){scroll-padding-top:104px}
 .thero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.5) 100%),
              rgba(77,77,77,.3)}
+/* 手機版 hero 只有 237px 高，英文大標的字身落在 61-76% 高度（桌機是 76-86%），
+   位置相對更高，起點 50% 的漸層還沒爬上來就到底了。量到海芙 2.62、無雙 2.50，
+   兩頁都沒過。起點往上移到 30% 後是 3.29 / 3.14，深度維持 50%。 */
+@media (max-width:620px){
+  .thero::after{background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,.5) 100%),
+                           rgba(77,77,77,.3)}
+}
 .thero .copy{position:absolute;left:clamp(24px,5vw,72px);bottom:clamp(24px,4.3vw,62px);z-index:1}
 .thero .en-title{color:#F3ECE6;margin-bottom:calc(8px * var(--k))}
 .thero .en-title svg{height:clamp(54px,8.09vw + 21.5px,147px)}   /* 設計稿 99px，行高 147 */
