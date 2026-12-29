@@ -39,6 +39,15 @@ if PUBLISH and DOCS_COMPARE:
 # 該頁定稿後把這裡改成 True，跑 python3 render.py --publish 即可。
 CULTIVATION_LIVE = True
 
+# 療程頁（/treatments/*）是否已對外。False 時正式站完全不產出它們，
+# sitemap 也不會列。測試站不受影響，隨時看得到。
+#
+# 為什麼需要這個開關：--publish 是全站重建，不是只推你改的那頁。
+# 沒有它的話，療程頁還在補照片與文案的期間，首頁或蘊膚頁的任何更動
+# 都推不上去——除非連同「待補」字樣與暫代圖一起上線。
+# 三頁都定稿後改成 True，跑一次 --publish 即可。
+TREATMENTS_LIVE = False
+
 # 開幕邀請卡。活動頁，不進導覽列，只靠 LINE 傳連結。
 # 文案與 Google 表單都確認好之後再改成 True，跑 render.py --publish。
 OPENING_LIVE = False
@@ -199,6 +208,8 @@ def sitemap_xml():
             continue
         if p["route"] == "opening/" and not OPENING_LIVE:
             continue
+        if p["route"].startswith("treatments/") and not TREATMENTS_LIVE:
+            continue
         srcs = [f"site-src/{f}" for f in p.get("srcs", [p["tpl"]])]
         d = last_commit_date(srcs)
         rows.append("  <url>\n"
@@ -274,7 +285,13 @@ def main():
             # 未上線頁面專用的圖不要跟著進正式站
             if dst_img == DIST / "images" and (
                     (not CULTIVATION_LIVE and f.name.startswith("cult-"))
-                    or (not OPENING_LIVE and f.name.startswith("invite-"))):
+                    or (not OPENING_LIVE and f.name.startswith("invite-"))
+                    # 療程頁專用的圖。hifu-before/after-*.webp 是設計稿裡的
+                    # 真人前後對比照，還沒定案要不要對外，正式站先不要有。
+                    # 注意前綴是 hero-placeholder 不是 hero-，首頁的
+                    # hero-home*.webp 不能被誤殺。
+                    or (not TREATMENTS_LIVE and f.name.startswith(
+                        ("ba-", "hifu-", "hero-placeholder")))):
                 continue
             shutil.copy2(f, dst_img / f.name)
             n += 1
@@ -309,6 +326,8 @@ def main():
             if p["route"] == "cultivation/" and not CULTIVATION_LIVE:
                 continue
             if p["route"] == "opening/" and not OPENING_LIVE:
+                continue
+            if p["route"].startswith("treatments/") and not TREATMENTS_LIVE:
                 continue
             out_prod = DIST / rel
             out_prod.parent.mkdir(parents=True, exist_ok=True)
