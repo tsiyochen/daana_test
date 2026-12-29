@@ -183,6 +183,23 @@ html:has(.testbar){scroll-padding-top:104px}
   font-size:calc(24px * var(--k));line-height:1.21}
 .care p{margin-top:21px;font-weight:400;color:#4D4D4D;letter-spacing:.05em;
   font-size:calc(24px * var(--k));line-height:1.21}
+/* 機台照。直式，擺在規格段落的文字旁邊。
+   照片本身是淺灰棚拍背景（四角 #D0–#F0），和 --bg #E9E9E9 相近，
+   所以不另外加底色或外框，直接貼在頁面上。
+   圖寬 630px，桌機實際顯示約 310px，等於 2 倍密度剛好。 */
+.tmachine{display:grid;grid-template-columns:1fr 0.62fr;gap:60px;
+  align-items:center;margin-top:37px}
+.tmachine .tsub{margin-top:0}
+.tmachine figure{margin:0}
+/* aspect-ratio 不能省：圖是 lazy load，載入前沒有固有高度會塌成 0，
+   整段版面會先跳一次。這裡鎖住 630:1142，和 .ba img 同樣作法。 */
+.tmachine img{width:100%;aspect-ratio:630/1142;object-fit:contain}
+.tmachine figcaption{margin-top:14px;color:#4D4D4D;letter-spacing:.05em;
+  font-size:calc(15px * var(--k));line-height:1.5}
+@media (max-width:1100px){
+  .tmachine{grid-template-columns:1fr;gap:34px}
+  .tmachine figure{max-width:300px;margin:0 auto}
+}
 .ttable .todo-cell{color:#B8624B}
 .todo{color:#B8624B;background:var(--clay-soft);padding:6px 12px;
   border-radius:4px;display:inline-block;font-size:calc(16px * var(--k));line-height:1.6}
