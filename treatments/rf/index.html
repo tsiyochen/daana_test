@@ -108,9 +108,26 @@ html:has(.testbar){scroll-padding-top:104px}
 /* Hero：1440×850，滿版影像，標題壓在左下 */
 .thero{padding:0;position:relative;background:var(--bg)}
 .thero img{width:100%;aspect-ratio:1440/850;object-fit:cover;display:block}
-/* 設計稿 1212:1353 的 hero 在照片上壓了一層 #4D4D4D 30%。
-   沒有這層，淺色照片配白色標題會讀不到字。 */
-.thero::after{content:"";position:absolute;inset:0;background:#4D4D4D;opacity:.3;pointer-events:none}
+/* hero 的兩層遮罩。
+   下層：設計稿 1212:1353 的 #4D4D4D 30%，照片整體調性照設計稿走。
+   上層：底部漸層，設計稿沒有，是本站自己加的。
+
+   為什麼需要上層：量過字身像素（只取 alpha>200 的點，在 sRGB 空間合成，
+   和瀏覽器一致）對白字的最差對比，只有設計稿那層 30% 的話——
+     海芙  標題 2.56  英文標 1.76
+     無雙  標題 3.04  英文標 2.62
+   WCAG AA 大字門檻是 3.0:1，四項裡三項不過。全幅遮罩加濃救不了
+   （拉到 50% 畫面已經很暗，海芙標題仍只有 2.73），因為照片亮區就在
+   字的後面。改成只壓底部，加上這層之後：
+     海芙  標題 5.94  英文標 3.61
+     無雙  標題 6.81  英文標 4.42
+   四項全過，而且照片上半部完全不受影響。
+
+   漸層從 50% 高度開始、到底 50% 黑。英文標的字身比標題高約 100px，
+   是兩者中較吃緊的一項，起點不要再往下調。 */
+.thero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.5) 100%),
+             rgba(77,77,77,.3)}
 .thero .copy{position:absolute;left:clamp(24px,5vw,72px);bottom:clamp(24px,4.3vw,62px);z-index:1}
 .thero .en-title{color:#F3ECE6;margin-bottom:calc(8px * var(--k))}
 .thero .en-title svg{height:clamp(54px,8.09vw + 21.5px,147px)}   /* 設計稿 99px，行高 147 */
