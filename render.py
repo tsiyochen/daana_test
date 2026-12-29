@@ -239,6 +239,13 @@ def render(tpl_text, env, depth=0, treatment=None):
     if treatment:
         for k, v in treatment_block(treatment).items():
             s = s.replace("{{T:%s}}" % k, v)
+    # {{CAREPIC}} 藏在 sections 裡面，所以要等上面那圈跑完才換得到。
+    # 沒有照片的療程換成空字串，.steps 會靠 :has(figure) 自己收成單欄。
+    pic = (treatment or {}).get("carepic")
+    s = s.replace("{{CAREPIC}}",
+                  ('\n        <figure><img src="{{IMG}}%s" alt="%s療程進行中" '
+                   'loading="lazy"></figure>' % (pic, (treatment or {}).get("zh", ""))
+                   ) if pic else "")
     s = s.replace("{{LOGO}}", logo_svg())
     # DOCS 要先插入，它裡面也有 {{IMG}}；順序反了會留下沒換掉的佔位符
     s = s.replace("{{DOCS_BLOCK}}", docs_block())
