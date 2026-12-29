@@ -262,9 +262,14 @@ def render(tpl_text, env, depth=0, treatment=None):
     s = s.replace("{{BASEURL}}", BASEURL[env])
     s = s.replace("{{EVENT_DATES}}", OPENING["start_utc"] + "/" + OPENING["end_utc"])
     s = re.sub(r"\{\{H:([a-z0-9-]+)\}\}", lambda m: heading_svg(m.group(1)), s)
-    # 導覽連結改寫：換算成從目前頁面出發的相對路徑
+    # 導覽連結改寫：換算成從目前頁面出發的相對路徑。
+    # 錨點要保留——「療程項目」指向首頁的療程區塊，寫成
+    # href="index.html#treatments"，改寫後必須還帶著 #treatments。
     for src, route in LINKS.items():
-        s = s.replace(f'href="{src}"', f'href="{(up + route) or "./"}"')
+        s = re.sub(r'href="%s(#[^"]*)?"' % re.escape(src),
+                   lambda m, r=route: 'href="%s%s"' % (
+                       (up + r) or ("" if m.group(1) else "./"), m.group(1) or ""),
+                   s)
     # 正式站拿掉測試橫條與 noindex
     if env == "prod":
         s = re.sub(r'<div class="testbar">.*?</div>\s*', "", s, flags=re.S)
