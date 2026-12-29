@@ -243,6 +243,10 @@ html:has(.testbar){scroll-padding-top:104px}
 .tmachine{display:grid;grid-template-columns:1fr 0.62fr;gap:60px;
   align-items:center;margin-top:37px}
 .tmachine .tsub{margin-top:0}
+/* 媚必提把機台照搬進探頭小節之後，.tmachine 變成「接在結語之後、另起一個
+   小節」。這時要用 .tsub 的 84px，不是 .tmachine 自己的 37px，不然小節會
+   貼著上一段的結語。無雙的 .tmachine 直接接在 h2 後面，不吃這條。 */
+.tsec .after+.tmachine{margin-top:84px}
 .tmachine figure{margin:0}
 /* aspect-ratio 不能省：圖是 lazy load，載入前沒有固有高度會塌成 0，
    整段版面會先跳一次。這裡鎖住 630:1142，和 .ba img 同樣作法。 */
