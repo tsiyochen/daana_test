@@ -219,11 +219,19 @@ html:has(.testbar){scroll-padding-top:104px}
   font-size:calc(30px * var(--k));line-height:1}
 .step h4{font-weight:300;color:#4D4D4D;letter-spacing:.02em;
   font-size:calc(36px * var(--k));line-height:1.19}
-/* rf 與 skin-booster 還沒有療程照片，沒有 figure 時收成單欄，
+/* skin-booster 還沒有照片，沒有 figure 時收成單欄，
    不要留一個空的 auto 欄位。 */
 .steps:not(:has(figure)){grid-template-columns:1fr}
 .steps figure{margin:0}
 .steps figure img{width:calc(429px * var(--k));aspect-ratio:429/594;object-fit:cover}
+/* 無雙這一格擺的是機台照，不是療程實景照（2026-12-30 本人指示搬過來的，
+   原本在規格段落）。機台照是直式 630x1142，吃上面那條的 429/594 cover
+   會上下各裁掉兩成多，主機底座和手握把剛好都在邊緣——所以鎖回原比例、
+   改成 contain。寬度收到 300px：429px 下換算高度是 778px，會把左邊三個
+   步驟（約 508px 高）壓成配角；300px 下是 489px，兩邊差不多齊。
+   密度 630/270 = 2.3 倍。 */
+.steps figure.machine img{width:calc(300px * var(--k));
+  aspect-ratio:630/1142;object-fit:contain}
 
 .care{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:80px}
 .carecard{background:#E6F1ED;border-radius:10px;align-content:start;
@@ -242,7 +250,8 @@ html:has(.testbar){scroll-padding-top:104px}
    手機版在下面的 620px 斷點另外收成 19px/1.5，不受這裡影響。 */
 .care p{margin-top:21px;font-weight:400;color:#4D4D4D;letter-spacing:.05em;
   font-size:calc(18px * var(--k));line-height:1.6}
-/* 機台照。直式，擺在規格段落的文字旁邊。
+/* 機台照。直式，擺在規格段落的文字旁邊（媚必提）。無雙的機台照改放在
+   療程規劃與照護那一格，走上面的 .steps figure.machine，不吃這一段。
    照片本身是淺灰棚拍背景（四角 #D0–#F0），和 --bg #E9E9E9 相近，
    所以不另外加底色或外框，直接貼在頁面上。
    圖寬 630px，桌機實際顯示約 310px，等於 2 倍密度剛好。 */
@@ -251,13 +260,14 @@ html:has(.testbar){scroll-padding-top:104px}
 .tmachine .tsub{margin-top:0}
 /* 媚必提把機台照搬進探頭小節之後，.tmachine 變成「接在結語之後、另起一個
    小節」。這時要用 .tsub 的 84px，不是 .tmachine 自己的 37px，不然小節會
-   貼著上一段的結語。無雙的 .tmachine 直接接在 h2 後面，不吃這條。 */
+   貼著上一段的結語。目前只有媚必提用 .tmachine。 */
 .tsec .after+.tmachine{margin-top:84px}
 .tmachine figure{margin:0}
 /* aspect-ratio 不能省：圖是 lazy load，載入前沒有固有高度會塌成 0，
    整段版面會先跳一次。這裡鎖住 630:1142，和 .ba img 同樣作法。 */
 .tmachine img{width:100%;aspect-ratio:630/1142;object-fit:contain}
-.tmachine figcaption{margin-top:14px;color:#4D4D4D;letter-spacing:.05em;
+.tmachine figcaption,.steps figure.machine figcaption{margin-top:14px;
+  color:#4D4D4D;letter-spacing:.05em;
   font-size:calc(15px * var(--k));line-height:1.5}
 @media (max-width:1100px){
   .tmachine{grid-template-columns:1fr;gap:34px}
@@ -272,6 +282,11 @@ html:has(.testbar){scroll-padding-top:104px}
 
 /* 療程前後對比 */
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:30px}
+/* 只有一組對比時撐滿整欄。擺在兩欄的其中一欄裡，每張照片只剩 206px，
+   下顎線、雙下巴這種輪廓變化在那個尺寸上根本看不出來——而那正是這一段
+   要證明的東西。撐滿之後每張約 439px，和設計稿 1229:2196 的 453.5px
+   幾乎一樣。媚必提有兩組，不吃這條。 */
+.ba:not(:has(figure+figure)){grid-template-columns:1fr}
 .ba figure{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .ba img{width:100%;aspect-ratio:454/434;object-fit:cover}
 .ba figcaption{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:4px;
