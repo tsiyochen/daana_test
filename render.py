@@ -224,9 +224,13 @@ def sitemap_xml():
 def treatment_block(t):
     """把一筆療程資料展開成 {{T:...}} 的對照表"""
     idx = "\n".join(f'        <li><a href="#{a}">{z}</a></li>' for a, z in t["index"])
-    faq = "\n".join(f'        <details><summary>{q}</summary><p>{a}</p></details>'
-                     for q, a in t["faq"]) or \
-          '        <p class="todo">待補　請提供常見問題</p>'
+    # 答案可以是純文字（自動包成一段），也可以直接給 HTML
+    # （小標、清單那種多段的答案）。開頭是 < 就當成後者。
+    faq = "\n".join(
+        '        <details><summary>%s</summary><div class="a">%s</div></details>'
+        % (q, a if a.lstrip().startswith("<") else "<p>%s</p>" % a)
+        for q, a in t["faq"]) or \
+        '        <p class="todo">待補　請提供常見問題</p>'
     en = heading_svg(t["entitle"]) if t.get("entitle") else \
          f'<span class="en-fallback">{t["zh"]}</span>'
     return {"slug": t["slug"], "zh": t["zh"], "desc": t["desc"], "hero": t["hero"],

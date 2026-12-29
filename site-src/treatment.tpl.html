@@ -280,7 +280,14 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-family:var(--util);color:var(--ink-soft);transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px) * var(--k));line-height:1.67;letter-spacing:.01em;color:var(--ink-soft)}
+details .a{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px) * var(--k));line-height:1.67;letter-spacing:.01em;color:var(--ink-soft)}
+details .a>*+*{margin-top:15px}
+/* 答案開頭的一句摘要，比內文深一階 */
+details .a .lead{color:#4D4D4D;font-weight:500}
+/* 答案裡的小標（例如「效果顯現時間」） */
+details .a h4{color:#4D4D4D;font-weight:500;font-size:inherit;line-height:inherit;margin-top:22px}
+details .a ul{margin:12px 0 0 1.15em}
+details .a li{margin-top:7px}
 /* 照片自己向右溢出 var(--gut)+12，區塊 overflow:hidden 在畫面右緣裁掉，
    等於設計稿的 x952..1452（超出 1440 畫面 12）。不能用容器的負 margin —— 
    .grid 同時也是 .wrap，動它會把整個置中容器推偏。 */
