@@ -81,10 +81,15 @@ PAGES = [
          srcs=["home.tpl.html", "docs.html"]),
     dict(tpl="cultivation.tpl.html", route="cultivation/"),  # 蘊膚計畫
     dict(tpl="opening.tpl.html",     route="opening/"),      # 開幕邀請卡
-    # 療程頁：內容在 site-src/treatments.py，版面共用 treatment.tpl.html。
-    # 要新增療程就改那個檔，這裡不用動。
+    # 療程頁：一個療程一個檔，在 site-src/treatments/<slug>.py，
+    # 版面共用 treatment.tpl.html。要新增療程就加一個檔並在該套件的
+    # __init__.py 匯入，這裡不用動。
+    # srcs 只列這一頁自己的檔加上共用的兩個，所以 sitemap 的 lastmod
+    # 不會因為別的療程頁改動而跟著變。
     *[dict(tpl="treatment.tpl.html", route=f"treatments/{t['slug']}/", treatment=t,
-           srcs=["treatment.tpl.html", "treatments.py"])
+           srcs=["treatment.tpl.html",
+                 f"treatments/{t['slug'].replace('-', '_')}.py",
+                 "treatments/_common.py"])
       for t in TREATMENTS],
 ]
 
