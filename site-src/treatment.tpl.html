@@ -108,6 +108,9 @@ html:has(.testbar){scroll-padding-top:104px}
 /* Hero：1440×850，滿版影像，標題壓在左下 */
 .thero{padding:0;position:relative;background:var(--bg)}
 .thero img{width:100%;aspect-ratio:1440/850;object-fit:cover;display:block}
+/* 設計稿 1212:1353 的 hero 在照片上壓了一層 #4D4D4D 30%。
+   沒有這層，淺色照片配白色標題會讀不到字。 */
+.thero::after{content:"";position:absolute;inset:0;background:#4D4D4D;opacity:.3;pointer-events:none}
 .thero .copy{position:absolute;left:clamp(24px,5vw,72px);bottom:clamp(24px,4.3vw,62px);z-index:1}
 .thero .en-title{color:#F3ECE6;margin-bottom:calc(8px * var(--k))}
 .thero .en-title svg{height:clamp(54px,8.09vw + 21.5px,147px)}   /* 設計稿 99px，行高 147 */
@@ -165,6 +168,11 @@ html:has(.testbar){scroll-padding-top:104px}
 .ttable thead th{background:#BCCFC9;font-weight:400}
 .ttable tbody tr:nth-child(even){background:#E9E9E9}
 .ttable td:first-child,.ttable th:first-child{width:21%}
+/* 探頭表是四欄，第一欄只放「1.5mm」這種短字串，不需要 21%。
+   欄寬照本人提供的表格比例分配。 */
+.tprobe td:first-child,.tprobe th:first-child{width:13%;white-space:nowrap}
+.tprobe td:nth-child(2),.tprobe th:nth-child(2){width:19%}
+.tprobe td:nth-child(3),.tprobe th:nth-child(3){width:25%}
 .tsec .after{margin-top:23px;padding-left:0;font-size:calc(18px * var(--k));
   line-height:1.39;letter-spacing:.05em;color:#000}
 .tsub{margin-top:84px}
@@ -279,6 +287,7 @@ details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px
 @media (max-width:760px){
   .care{grid-template-columns:1fr}
 }
+
 /* 設計稿沒有手機版畫板，以下是本站自己的調整：
    卡片內扣掉左右 padding 只剩約 268px，設計稿的 24px 內文一行只排得下
    12 個字，太擠。手機改成 19px（一行約 16 字），和頁面其他內文接近。 */

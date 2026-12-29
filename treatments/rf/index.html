@@ -108,6 +108,9 @@ html:has(.testbar){scroll-padding-top:104px}
 /* Hero：1440×850，滿版影像，標題壓在左下 */
 .thero{padding:0;position:relative;background:var(--bg)}
 .thero img{width:100%;aspect-ratio:1440/850;object-fit:cover;display:block}
+/* 設計稿 1212:1353 的 hero 在照片上壓了一層 #4D4D4D 30%。
+   沒有這層，淺色照片配白色標題會讀不到字。 */
+.thero::after{content:"";position:absolute;inset:0;background:#4D4D4D;opacity:.3;pointer-events:none}
 .thero .copy{position:absolute;left:clamp(24px,5vw,72px);bottom:clamp(24px,4.3vw,62px);z-index:1}
 .thero .en-title{color:#F3ECE6;margin-bottom:calc(8px * var(--k))}
 .thero .en-title svg{height:clamp(54px,8.09vw + 21.5px,147px)}   /* 設計稿 99px，行高 147 */
@@ -165,6 +168,11 @@ html:has(.testbar){scroll-padding-top:104px}
 .ttable thead th{background:#BCCFC9;font-weight:400}
 .ttable tbody tr:nth-child(even){background:#E9E9E9}
 .ttable td:first-child,.ttable th:first-child{width:21%}
+/* 探頭表是四欄，第一欄只放「1.5mm」這種短字串，不需要 21%。
+   欄寬照本人提供的表格比例分配。 */
+.tprobe td:first-child,.tprobe th:first-child{width:13%;white-space:nowrap}
+.tprobe td:nth-child(2),.tprobe th:nth-child(2){width:19%}
+.tprobe td:nth-child(3),.tprobe th:nth-child(3){width:25%}
 .tsec .after{margin-top:23px;padding-left:0;font-size:calc(18px * var(--k));
   line-height:1.39;letter-spacing:.05em;color:#000}
 .tsub{margin-top:84px}
@@ -279,6 +287,7 @@ details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px
 @media (max-width:760px){
   .care{grid-template-columns:1fr}
 }
+
 /* 設計稿沒有手機版畫板，以下是本站自己的調整：
    卡片內扣掉左右 padding 只剩約 268px，設計稿的 24px 內文一行只排得下
    12 個字，太擠。手機改成 19px（一行約 16 字），和頁面其他內文接近。 */
@@ -358,7 +367,7 @@ details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px
 
 <!-- HERO -->
 <section class="thero">
-  <img src="../../images/hero-placeholder.webp" alt="無雙電波">
+  <img src="../../images/rf-hero.webp" alt="無雙電波">
   <div class="copy">
     <div class="en-title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="72 -1183 3093 1483" fill="currentColor" role="img" aria-label="Density"><title>Density</title><path d="M316 -728H76V0H310C533 0 680 -137 680 -373C680 -601 539 -728 316 -728ZM316 -16C223 -16 160 -19 128 -25V-712H306C493 -712 622 -573 622 -367C622 -143 506 -16 316 -16ZM1006 -16C896 -16 808 -112 808 -272C808 -282 808 -292 809 -302H1210C1210 -450 1130 -536 1006 -536C862 -536 754 -424 754 -257C754 -97 854 12 990 12C1081 12 1153 -37 1201 -112L1189 -119C1145 -50 1068 -16 1006 -16ZM999 -522C1096 -522 1154 -440 1156 -318H811C826 -441 902 -522 999 -522ZM1552 -536C1473 -536 1410 -505 1345 -445V-532H1341L1297 -512V0H1345V-426C1406 -484 1466 -510 1531 -510C1669 -510 1669 -386 1669 -342V0H1717V-350C1717 -477 1661 -536 1552 -536ZM1977 12C2087 12 2164 -43 2164 -132C2164 -222 2084 -258 2017 -288L1977 -306C1924 -330 1851 -358 1851 -424C1851 -476 1894 -522 1971 -522C2036 -522 2098 -488 2133 -459L2144 -492C2102 -517 2038 -536 1975 -536C1881 -536 1809 -489 1809 -409C1809 -325 1887 -290 1958 -258L1998 -240C2061 -212 2123 -184 2123 -116C2123 -49 2064 -2 1981 -2C1907 -2 1851 -32 1808 -75L1797 -42C1855 -3 1920 12 1977 12ZM2275 -636 2321 -682 2275 -728 2229 -682ZM2251 0H2299V-532H2295L2251 -512ZM2697 -37C2662 -18 2630 -12 2606 -12C2514 -12 2514 -97 2514 -128V-502H2685L2699 -524H2514V-681H2510L2460 -524L2379 -519V-502H2466V-120C2466 -84 2466 12 2584 12C2631 12 2667 -3 2705 -25ZM3117 -524C3109 -467 3074 -364 3024 -238L2956 -67L2757 -524H2705L2931 -5L2895 85C2862 168 2798 195 2751 195C2740 195 2726 194 2713 191L2709 234C2795 234 2868 199 2914 85L3041 -231C3091 -355 3123 -438 3161 -524Z"/></svg></div>
     <h1>無雙電波</h1>
@@ -430,21 +439,20 @@ details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px
           <div class="step"><div class="no">03</div><h4>施作與照護</h4></div>
         </div>
       </div>
-      <p class="todo">以下是電波類療程的通用安全事項，上線前請醫師逐條確認與增補</p>
       <div class="care">
         <div class="carecard">
           <h4>BEFORE / 療程前</h4>
           <div class="careitems">
-            <div><h5>術前評估與告知事項</h5><p>體內裝有心臟節律器、去顫器或其他電子裝置者不適合施作。口內有金屬假牙、矯正器或植牙需於術前告知醫師。</p></div>
-            <div><h5>施作前準備</h5><p class="todo">待補　請提供文宣資料</p></div>
-            <div><h5>不適合施作的情況</h5><p class="todo">待補　請提供文宣資料</p></div>
+            <div><h5>術前評估與告知事項</h5><p>面診時請告訴醫師：是否長期使用非類固醇消炎止痛藥（NSAIDs）或皮質類固醇；是否懷孕或哺乳；有沒有糖尿病、自體免疫疾病、紅斑性狼瘡或癲癇。這些狀況需要醫師個別評估後再決定。</p><p>治療部位有刺青，或體內有不可吸收的金屬埋線線材（例如黃金線），也請事先告知。若要施作眼周，而你有近視雷射或白內障手術病史，建議間隔六個月以上，並先經眼科醫師評估。</p></div>
+            <div><h5>施作前準備</h5><p>治療前會在臉部轉印定位格線，使用 95% 酒精；對酒精過敏請先告知，可以不轉印。眼周療程當天請不要配戴隱形眼鏡。</p><p>療程採定點施打、不滑打，過程中儀器會依探頭偵測到的表皮溫度自動噴灑冷媒降溫。</p></div>
+            <div><h5>不適合施作的情況</h5><p>以下情況不可施作：體內有電子式植入設備，例如電子耳、心臟去顫器、電子義眼；治療部位有刺青（該處也不能貼迴路貼片）；體內有不可吸收的金屬埋線線材，例如黃金線。</p><p>青光眼與視網膜剝離患者不建議進行眼周療程。</p></div>
           </div>
         </div>
         <div class="carecard">
           <h4>AFTER / 療程後</h4>
           <div class="careitems">
-            <div><h5>常見反應與恢復</h5><p>術後可能出現暫時性泛紅與熱感，多數在數小時內緩解；一週內可能有輕微水腫。</p></div>
-            <div><h5>日常照護與注意事項</h5><p class="todo">待補　請提供文宣資料</p></div>
+            <div><h5>常見反應與恢復</h5><p>治療後可能出現暫時性泛紅與熱感，多數在數小時內緩解；一週內可能有輕微水腫。</p><p>效果分兩段出現：雙極帶來的膚質與細紋改善，術後一到兩天至一週就看得到；單極刺激的膠原蛋白與彈性纖維，約在術後一到三個月陸續生成。</p></div>
+            <div><h5>日常照護與注意事項</h5><p>保濕 —— 治療後加強保濕，一週內避免使用刺激性保養品。</p><p>防曬 —— 使用廣效防曬產品，避免長時間曝曬陽光。</p><p>如果想記錄前後變化，術後拍照請比照術前的距離、角度與光線，這樣對照才有意義。</p></div>
             <div><h5>需要聯繫診所的狀況</h5><p>施作部位出現水泡、持續加劇的疼痛，或泛紅腫脹超過預期時間未緩解，請聯繫診所。</p></div>
           </div>
         </div>
