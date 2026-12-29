@@ -234,8 +234,14 @@ html:has(.testbar){scroll-padding-top:104px}
 .careitems{display:grid;gap:calc(30px * var(--k));align-content:start}
 .care h5{font-weight:500;color:#4D4D4D;letter-spacing:.05em;
   font-size:calc(24px * var(--k));line-height:1.21}
+/* 說明文字縮到和全頁內文同一級（.tsub p、.tsec .after 都是 18px）。
+   設計稿 1227:2102 這裡畫的是 24/29，和小標同樣大，只差字重——但設計稿
+   的內文是「內文內文…」20 個字的三行佔位，實際文案是 90 字以上的整段，
+   24px 配 1.21 行高會糊成一塊。小標維持 24px，階層才看得出來。
+   行高一起放寬到 1.6：窄欄（桌機 380px）的長段落用 1.21 會太擠。
+   手機版在下面的 620px 斷點另外收成 19px/1.5，不受這裡影響。 */
 .care p{margin-top:21px;font-weight:400;color:#4D4D4D;letter-spacing:.05em;
-  font-size:calc(24px * var(--k));line-height:1.21}
+  font-size:calc(18px * var(--k));line-height:1.6}
 /* 機台照。直式，擺在規格段落的文字旁邊。
    照片本身是淺灰棚拍背景（四角 #D0–#F0），和 --bg #E9E9E9 相近，
    所以不另外加底色或外框，直接貼在頁面上。
