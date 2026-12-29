@@ -256,6 +256,20 @@ html:has(.testbar){scroll-padding-top:104px}
   font-family:var(--num);font-style:normal;font-weight:700;font-size:16px;line-height:calc(19px * var(--k));
   letter-spacing:0;text-transform:uppercase;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 已經有獨立頁面的療程，整張卡片就是連結；其餘仍是 <div>，點不動。
+   12 張卡目前只有 3 張有頁面（水光針、電波、海芙音波）。
+   正式站：TREATMENTS_LIVE 為 False 時 render.py 會把這三張卡的連結拆掉
+   （還原成一般卡片）——顯示成連結卻點不動，比沒有連結更糟。
+   這裡刻意不寫出標記的字面寫法：註解會一起輸出到 HTML，寫了之後
+   grep 驗證產出時會比對到註解。
+   不用 translateY 做浮起效果：.cards 是 overflow-y:hidden 的捲動容器，
+   上方沒有留白，往上位移會被裁掉。改成放大卡內照片，被卡片自己的
+   overflow:hidden 收住，不會溢出。 */
+a.card{text-decoration:none;color:inherit}
+a.card img{transition:transform .4s ease}
+@media (hover:hover){
+  a.card:hover img{transform:scale(1.04)}
+}
 
 
 /* team */
@@ -467,7 +481,7 @@ details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px
       <p class="desc">喚醒肌膚原有的健康底子。不在於疊加而在於規律，讓好膚質成為自然而然的日常。</p>
       <div class="cards">
         <div class="card"><img src="images/tx-pico.webp" alt=""><div class="lb">皮秒蜂巢雷射<em>Picosecond Laser</em></div></div>
-        <div class="card"><img src="images/tx-water.webp" alt=""><div class="lb">水光針<em>SKIN BOOSTER</em></div></div>
+        <a class="card" href="treatments/skin-booster/"><img src="images/tx-water.webp" alt=""><div class="lb">水光針<em>SKIN BOOSTER</em></div></a>
         <div class="card"><img src="images/tx-dermapen.webp" alt=""><div class="lb">微針筆<em>Dermapen</em></div></div>
         <div class="card"><img src="images/tx-hydra.webp" alt=""><div class="lb">海飛秀<em>HydraFacial</em></div></div>
       </div>
@@ -478,8 +492,8 @@ details p{padding:0 40px 30px 0;font-size:calc(clamp(13px,0.482vw + 11.06px,18px
       <h3>無痕支撐</h3>
       <p class="desc">找回原本的支撐與線條，不刻意改變型態，毫不費力地停留在最好的狀態。</p>
       <div class="cards">
-        <div class="card"><img src="images/tx-rf.webp" alt=""><div class="lb">電波<em>RF treatment</em></div></div>
-        <div class="card"><img src="images/tx-ultraformer.webp" alt=""><div class="lb">海芙音波<em>Ultraformer</em></div></div>
+        <a class="card" href="treatments/rf/"><img src="images/tx-rf.webp" alt=""><div class="lb">電波<em>RF treatment</em></div></a>
+        <a class="card" href="treatments/hifu/"><img src="images/tx-ultraformer.webp" alt=""><div class="lb">海芙音波<em>Ultraformer</em></div></a>
         <div class="card"><img src="images/tx-aesthefill.webp" alt=""><div class="lb">艾麗斯<em>aesthefill</em></div></div>
         <div class="card"><img src="images/tx-juvelook.webp" alt=""><div class="lb">喬雅露<em>Juve look</em></div></div>
       </div>

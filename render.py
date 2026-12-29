@@ -281,6 +281,12 @@ def render(tpl_text, env, depth=0, treatment=None):
         if not CULTIVATION_LIVE:
             # 整個項目移除，而不是改成 #：點不動的項目比沒有更糟
             s = re.sub(r'\s*<li><a href="cultivation/"[^>]*>[^<]*</a></li>', "", s)
+        if not TREATMENTS_LIVE:
+            # 首頁的療程卡有三張連到療程頁。療程頁沒上線時把連結拆掉，
+            # 卡片本身留著（它同時是設計稿的視覺主體，不能少）。
+            # 每張卡在模板裡都是單獨一行，所以 .*? 不會跨行吃掉別張。
+            s = re.sub(r'<a class="card" href="treatments/[^"]*">(.*?)</a>',
+                       r'<div class="card">\1</div>', s)
     return s
 
 
