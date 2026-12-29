@@ -288,7 +288,14 @@ def main():
     if not SRC.exists():
         sys.exit("找不到 site-src/")
 
-    # 1. 建置 KOL 頁面（只會重建 dist/experience/，不碰其他頁）
+    # 1. 建置 KOL 頁面。重建的是 dist/experience/ 與整個 preview/
+    #    （preview/ 是 rmtree 之後重建，手動放進去的東西會不見），
+    #    dist/ 的其他頁面不碰。
+    #    這三頁同時也是 .github/workflows/rebuild.yml 每 15 分鐘從
+    #    Google Sheet 重建的對象。本機與 CI（ubuntu-latest）的 Pillow
+    #    壓出來的 WebP 位元組不同，所以這裡跑完一定會有假差異，提交
+    #    下去也會被 Action 蓋回來。用 ./render.sh 跑會自動還原，
+    #    見交接文件第二節。
     print("── 建置 KOL 頁面 ──")
     subprocess.run([sys.executable, "build.py"], cwd=KOL, check=True)
 
