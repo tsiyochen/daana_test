@@ -360,12 +360,14 @@ def main():
             if dst_img == DIST / "images" and (
                     (not CULTIVATION_LIVE and f.name.startswith("cult-"))
                     or (not OPENING_LIVE and f.name.startswith("invite-"))
-                    # 療程頁專用的圖。hifu-before/after-*.webp 是設計稿裡的
-                    # 真人前後對比照，還沒定案要不要對外，正式站先不要有。
+                    # 療程頁專用的圖。hifu-/rf-before/after-*.webp 是真人
+                    # 前後對比照，還沒定案要不要對外，正式站先不要有。
                     # 注意前綴是 hero-placeholder 不是 hero-，首頁的
                     # hero-home*.webp 不能被誤殺。
+                    # rf- 也含 rf-hero.webp，一樣是療程頁專用。首頁療程卡
+                    # 用的是 tx-rf.webp，前綴不同，不會被掃到。
                     or (not TREATMENTS_LIVE and f.name.startswith(
-                        ("ba-", "hifu-", "hero-placeholder")))):
+                        ("ba-", "hifu-", "rf-", "hero-placeholder")))):
                 continue
             shutil.copy2(f, dst_img / f.name)
             n += 1
