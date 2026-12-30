@@ -101,31 +101,60 @@ html:has(.testbar){scroll-padding-top:104px}
    位置刻意放在上面那個 620 斷點之後：.nav ul a 的手機樣式和這裡的
    .navtx .submenu a 權重一樣，誰在後面誰贏。 */
 .navtx{position:relative}
-/* 模板底下另有一條裸的 summary{} 給 FAQ 手風琴用（字級 24、上下 padding 30、
-   display:flex）。那是元素選擇器，導覽列這顆 summary 也會吃到，不蓋掉的話
-   「療程項目」會比旁邊兩項大一號、還把導覽列撐高。所以這裡要連 display、
-   padding、font-size、line-height 一起寫明，不能只寫 list-style。 */
+/* ── 把 FAQ 手風琴的樣式擋掉 ────────────────────────────────
+   模板底下有一整組裸的 details{} / summary{} / summary::after{} 是給 FAQ
+   手風琴用的。那些是元素選擇器，導覽列這顆 <details> 一樣會吃到：
+
+     details{border-bottom:1px solid #898989}
+     details:first-child{border-top:…}          ← 「療程項目」上下各一條灰線
+     summary{display:flex;padding:30px 0;font-size:24px}
+                                                ← 字大一號，導覽列從 76 撐到 88
+     summary::after{content:"+"}                ← 變成加號不是箭頭
+     details[open] summary{padding-bottom:20px} ← 蘊膚計畫那頁，展開時會跳
+
+   所以每一條都要在這裡寫明蓋掉，只寫 list-style 不夠。
+   權重要算清楚，光把選擇器寫長沒有用：
+   - details:first-child / details:last-child 是 (0,1,1)，和 .navtx details
+     一樣高，而 FAQ 那組寫在這一段後面，同分就是它贏。所以要寫成
+     .nav .navtx details (0,2,1)。蘊膚計畫那頁兩條都有（first 給上框、
+     last 給下框），導覽列這顆 details 兩個都符合。
+   - details[open] summary 是 (0,1,2)，比 .navtx summary 的 (0,1,1) 高，
+     要用 .navtx details[open] summary 才壓得住。 */
+.nav .navtx details{border:0}
 .navtx summary{list-style:none;cursor:pointer;display:inline-block;
   padding:0;gap:0;font-size:inherit;line-height:inherit;font-weight:inherit}
+.navtx details[open] summary{padding:0}
 .navtx summary::-webkit-details-marker{display:none}
 /* 小箭頭用邊框轉 45 度畫出來，不另外放圖檔 */
 /* 位移用 transform 不用 vertical-align：vertical-align 會把箭頭撐出行框，
    「療程項目」四個字就比旁邊兩項低 2px；transform 不影響排版。 */
 .navtx summary::after{content:"";display:inline-block;width:.36em;height:.36em;
-  margin-left:.6em;border-right:1px solid currentColor;
+  margin-left:.6em;font-size:inherit;border-right:1px solid currentColor;
   border-bottom:1px solid currentColor;
   transform:translateY(-.16em) rotate(45deg);transition:transform .2s}
 .navtx details[open] summary::after{transform:translateY(.06em) rotate(-135deg)}
-.navtx .submenu{position:absolute;z-index:1;top:calc(100% + 18px);left:50%;
-  transform:translateX(-50%);display:grid;text-align:left;
-  background:var(--bg);border:1px solid var(--line);border-radius:6px;
-  padding:8px 0;box-shadow:0 10px 28px rgba(51,50,47,.12)}
-.navtx .submenu a{display:block;padding:11px 26px;letter-spacing:.12em}
-.navtx .submenu a:hover{background:var(--white)}
+/* 沒有外框、沒有陰影、沒有圓角：本人要求不要線條。改成直接貼在導覽列
+   下緣、用同一個底色往下延伸，看起來像導覽列自己長出來的一段。
+   27px = (導覽列 76 - li 22) / 2，剛好補到導覽列的下緣。
+   底色與模糊照抄 .nav：差一點點就會在接縫處看到一條色階，比畫一條框線
+   更像出錯。手機版的 .nav 是不透明的 var(--bg)，所以 620 斷點那邊跟著換。 */
+.navtx .submenu{position:absolute;z-index:1;top:calc(100% + 27px);left:50%;
+  transform:translateX(-50%);display:grid;text-align:center;
+  background:rgba(233,233,233,.94);backdrop-filter:blur(8px);padding:6px 0 14px}
+.navtx .submenu a{display:block;padding:9px 22px;letter-spacing:.12em;
+  color:var(--ink-soft);transition:color .2s}
+.navtx .submenu a:hover{color:var(--sage-deep)}
 @media (max-width:620px){
-  /* 手機的導覽是平均四等分的一列，「療程項目」在第三格。選單置中會超出
-     螢幕右緣，改成靠齊自己那一格的右邊。 */
-  .navtx .submenu{left:auto;right:0;transform:none}
+  /* 手機版改成貼齊導覽列下緣的整條橫幅。導覽列在這個斷點是平均四等分的
+     一列，「療程項目」那一格只有 68px 寬，選單縮在那一格裡會換行，而且
+     浮在 Hero 照片上像一塊貼歪的白方塊。
+     改成以 .nav 為定位基準、左右拉滿：.nav 在上面的斷點是 position:static，
+     這裡補一個 relative 當基準（沒有位移量，不影響版面），
+     .navtx 自己則退回 static，才不會把選單困在那一格裡。 */
+  .nav{position:relative}
+  .navtx{position:static}
+  .navtx .submenu{top:100%;left:0;right:0;transform:none;
+    background:var(--bg);backdrop-filter:none;padding:4px 0 12px}
   .navtx .submenu a{padding:11px 22px}
 }
 
