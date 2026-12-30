@@ -89,6 +89,46 @@ html:has(.testbar){scroll-padding-top:104px}
   .nav ul a.on{display:inline-block}
 }
 
+/* 「療程項目」的下拉選單。選單本體由 render.py 的 nav_treatments() 產生，
+   模板裡只有一個佔位標記；正式站在療程頁上線（TREATMENTS_LIVE）之前會
+   退回原本的單一連結，那時這一段沒有對象，不影響版面。
+   這裡刻意不寫出那個標記的字面寫法：註解會一起輸出到 HTML，寫了就會被
+   render.py 當成第二個標記，整份選單的 HTML 會被塞進 <style> 裡。
+   用 <details> 不寫 JS：hover 展開在手機上沒有對應動作，點擊展開兩邊都通，
+   也不必處理「點別處關閉」。
+   這一段 home / cultivation / treatment 三個模板各有一份，改要三份一起改
+   ——導覽列的其他樣式本來就是這樣各存一份的。
+   位置刻意放在上面那個 620 斷點之後：.nav ul a 的手機樣式和這裡的
+   .navtx .submenu a 權重一樣，誰在後面誰贏。 */
+.navtx{position:relative}
+/* 模板底下另有一條裸的 summary{} 給 FAQ 手風琴用（字級 24、上下 padding 30、
+   display:flex）。那是元素選擇器，導覽列這顆 summary 也會吃到，不蓋掉的話
+   「療程項目」會比旁邊兩項大一號、還把導覽列撐高。所以這裡要連 display、
+   padding、font-size、line-height 一起寫明，不能只寫 list-style。 */
+.navtx summary{list-style:none;cursor:pointer;display:inline-block;
+  padding:0;gap:0;font-size:inherit;line-height:inherit;font-weight:inherit}
+.navtx summary::-webkit-details-marker{display:none}
+/* 小箭頭用邊框轉 45 度畫出來，不另外放圖檔 */
+/* 位移用 transform 不用 vertical-align：vertical-align 會把箭頭撐出行框，
+   「療程項目」四個字就比旁邊兩項低 2px；transform 不影響排版。 */
+.navtx summary::after{content:"";display:inline-block;width:.36em;height:.36em;
+  margin-left:.6em;border-right:1px solid currentColor;
+  border-bottom:1px solid currentColor;
+  transform:translateY(-.16em) rotate(45deg);transition:transform .2s}
+.navtx details[open] summary::after{transform:translateY(.06em) rotate(-135deg)}
+.navtx .submenu{position:absolute;z-index:1;top:calc(100% + 18px);left:50%;
+  transform:translateX(-50%);display:grid;text-align:left;
+  background:var(--bg);border:1px solid var(--line);border-radius:6px;
+  padding:8px 0;box-shadow:0 10px 28px rgba(51,50,47,.12)}
+.navtx .submenu a{display:block;padding:11px 26px;letter-spacing:.12em}
+.navtx .submenu a:hover{background:var(--white)}
+@media (max-width:620px){
+  /* 手機的導覽是平均四等分的一列，「療程項目」在第三格。選單置中會超出
+     螢幕右緣，改成靠齊自己那一格的右邊。 */
+  .navtx .submenu{left:auto;right:0;transform:none}
+  .navtx .submenu a{padding:11px 22px}
+}
+
 /* hero */
 .hero{background:var(--bg);padding:0;overflow:hidden;position:relative;aspect-ratio:1440/850;display:flex;align-items:flex-end}
 /* 設計稿 1440x850（比例 1.694）。滿版照片、文字白色壓在左下，與首頁同一套 */
@@ -576,7 +616,7 @@ details p{padding:0 0 31px;font-size:18px;line-height:30px;color:#4D4D4D;max-wid
     <ul>
       <li><a href="index.html">關於蒔恩</a></li>
       <li><a href="treatments.html" class="on">蘊膚計畫</a></li>
-      <li><a href="index.html#treatments">療程項目</a></li>
+      {{NAV_TX}}
       <!-- <li><a href="#">美學視野</a></li> 暫時隱藏 -->
     </ul>
     <a class="btn" href="#contact">線上預約</a>

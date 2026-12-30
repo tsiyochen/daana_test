@@ -105,6 +105,12 @@ if OPENING_RETIRED:
 LINKS = {
     "index.html": "",
     "treatments.html": "cultivation/",
+    # 療程頁。首頁的療程卡本來就在首頁（深度 0），加不加都一樣；
+    # 真正需要的是導覽列的下拉選單——它三頁共用，從 /cultivation/ 或
+    # /treatments/rf/ 出發時要補上 ../ 才到得了。
+    "treatments/hifu/": "treatments/hifu/",
+    "treatments/rf/": "treatments/rf/",
+    "treatments/skin-booster/": "treatments/skin-booster/",
 }
 
 # og:image 與 og:url 必須是絕對網址（LINE、FB 都不接受相對路徑）
@@ -120,6 +126,38 @@ def logo_svg():
     return svg.replace(
         "<svg ",
         '<svg class="logo-svg" aria-label="蒔恩美學診所 SHE AND" ', 1)
+
+
+def nav_treatments(env):
+    """導覽列的「療程項目」。三個模板都只寫 {{NAV_TX}}，輸出什麼由這裡決定。
+
+    測試站：下拉選單，點一下展開，直接進得了已經做好的療程頁。
+    正式站而且 TREATMENTS_LIVE 還是 False：退回原本的單一連結，指向首頁
+    的療程區塊——療程頁沒上線時把選單列出來就是三個死連結，和下面拆掉
+    首頁療程卡連結是同一個理由。
+
+    用 <details> 不寫 JS：hover 展開在手機上沒有對應的動作，點擊展開
+    桌機手機都通，而且不需要處理點別處關閉。
+
+    水光針沒放進選單——那一頁十個段落還掛著「待補」，點進去只有佔位文字。
+    首頁的療程卡目前還連得過去（home.tpl.html 的三張卡），哪天要一起收，
+    兩邊都要改。
+
+    選單裡的 href 走 LINKS 改寫成相對路徑，所以這裡一律寫成從網站根目錄
+    出發的寫法，不要自己加 ../。
+    """
+    if env == "prod" and not TREATMENTS_LIVE:
+        return '<li><a href="index.html#treatments">療程項目</a></li>'
+    return (
+        '<li class="navtx"><details>\n'
+        '        <summary>療程項目</summary>\n'
+        '        <div class="submenu">\n'
+        '          <a href="treatments/hifu/">海芙音波媚必提</a>\n'
+        '          <a href="treatments/rf/">無雙電波</a>\n'
+        '          <a href="index.html#treatments">全部療程</a>\n'
+        '        </div>\n'
+        '      </details></li>'
+    )
 
 
 def heading_svg(slug):
@@ -256,6 +294,8 @@ def render(tpl_text, env, depth=0, treatment=None):
                    'loading="lazy"></figure>' % (pic, (treatment or {}).get("zh", ""))
                    ) if pic else "")
     s = s.replace("{{LOGO}}", logo_svg())
+    # 要在底下的 LINKS 改寫之前插進去，選單裡的 href 才會跟著換算相對路徑
+    s = s.replace("{{NAV_TX}}", nav_treatments(env))
     # DOCS 要先插入，它裡面也有 {{IMG}}；順序反了會留下沒換掉的佔位符
     s = s.replace("{{DOCS_BLOCK}}", docs_block())
     s = s.replace("{{IMG}}", up + "images/")
